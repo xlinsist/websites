@@ -1,0 +1,466 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TABLE TOPICS POST</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important} :root{--ink:#213e32;--paper:#fbf6e8;--line:#2e4436;--red:#be503a} body{margin:0;color:var(--ink);background:#f5fbfa;font:16px system-ui,"PingFang SC",sans-serif} button,input,select{font:inherit;color:inherit} button,select{cursor:pointer} button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #dc8a33;outline-offset:3px} header,main,footer{max-width:1280px;margin:auto;padding:0 clamp(16px,4vw,62px)}header{display:flex;align-items:center;justify-content:space-between;height:86px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:21px;letter-spacing:.04em}.brandmark{width:42px;height:35px;background:var(--ink);color:#f6eaca;display:grid;place-items:center;border-radius:50%;font-size:24px;transform:rotate(-9deg)}.edition,.mono,.kicker{font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.12em}.edition{border:1px solid #7b8674;border-radius:20px;padding:7px 12px}.scene{position:relative;isolation:isolate;height:clamp(460px,40vw,535px);overflow:hidden;border:2px solid var(--line);border-radius:16px;background:#d6f2ff;box-shadow:0 4px 0 #283d3224}.scene svg.street{position:absolute;inset:0;width:100%;height:100%;z-index:-2}.intro{position:absolute;top:9%;left:5%;max-width:43%}.kicker{display:flex;align-items:center;gap:10px;color:#9b452f}.kicker:before{content:"";width:26px;border-top:3px solid}.intro h1{font-size:clamp(28px,3.8vw,50px);font-weight:700;line-height:1.1;white-space:nowrap;letter-spacing:-.045em;word-spacing:.16em;margin:18px 0 12px}.intro ol{margin:0;padding-left:1.6em;font-size:14px;line-height:1.65}.intro li::marker{font-weight:750;color:#964531}.intro h2{font-size:clamp(19px,2vw,29px);margin:0 0 9px}.intro p{font-size:14px;line-height:1.8;margin:0}.box{position:absolute;right:14%;bottom:9%;width:clamp(228px,24vw,292px);height:74%;background:linear-gradient(90deg,#315d49 0 7%,#557d59 7% 10%,#406c50 10% 87%,#315b45 87% 96%,#294c3d 96%);border:3px solid #243e32;border-radius:44% 44% 9% 9% / 10% 10% 3% 3%;box-shadow:9px 9px 0 #35463226;text-align:center;padding:0 7px;display:flex;flex-direction:column;align-items:center}.box:before,.box:after{content:"";position:absolute;left:-4%;width:108%;border:3px solid #294333;background:#527653;border-radius:9px;height:4%;box-shadow:inset 0 3px #86a078}.box:before{top:10%}.box{display:grid;grid-template-rows:19% auto 19px 1fr 12%;justify-items:center;align-items:center}.boxname{grid-row:2}.slot{grid-row:3}.plaque{grid-row:4}.boxfoot{grid-row:5}.box:after{bottom:0;height:6%;background:#34543f}.cap{position:absolute;top:-5%;width:86%;height:15%;border:3px solid #294333;background:#668561;border-radius:55% 55% 8% 8% / 90% 90% 10% 10%;z-index:-1}.boxname{color:#f5e7b4;letter-spacing:.22em;font:bold 14px Georgia,serif;position:relative;flex:none;margin:0 0 7px}.slot{width:72%;height:19px;background:#152b23;border:4px solid #789071;border-bottom-color:#264b37;border-radius:5px;transform:rotate(-1deg)}.plaque{width:90%;padding:13px 12px 14px;background:#f4e9ca;border:2px solid #314936;box-shadow:2px 3px #263e31;border-radius:6px;margin:auto 0;position:relative}.plaque label{display:block;font-size:13px;font-weight:750;letter-spacing:.07em;margin-bottom:8px}.plaque input{width:100%;background:#fff9e9;border:1px solid #9b9a7c;border-radius:4px;padding:8px 10px;font:italic 19px Georgia;text-align:center}.controls{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:8px}.controls button{height:29px;padding:2px 9px}button{border:1.5px solid var(--line);border-radius:5px;background:var(--paper);padding:8px 14px;font-weight:700}.dice{font:17px/1 Georgia;width:34px}.confirm{font-size:12px;background:var(--ink);color:#fff5d9}.error{font-size:12px;color:#8c3424}.boxfoot{color:#e2d8aa;font:18px Georgia;margin:0 0 13%;letter-spacing:5px}.section{padding:30px 0 20px}.heading{display:flex;align-items:center;justify-content:space-between;gap:10px}.mail-nav{display:grid;justify-items:end;gap:6px}.heading h2{font-size:24px;margin:0}.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:30px 16px;padding:34px 0 10px}.letter{position:relative;isolation:isolate;aspect-ratio:1.65;background:#f9e4ad;border:1.5px solid #716044;box-shadow:2px 4px 0 #474b3426;transition:filter .2s,transform .2s}.letter:before{content:"";position:absolute;inset:0;background:#ba9c68;clip-path:polygon(0 0,50% 68%,100% 0,100% 2%,50% 71%,0 2%);z-index:-1}.letter:after{content:"";position:absolute;inset:0;background:#ffedbc;clip-path:polygon(0 0,100% 0,50% 68%);z-index:-1}.letter.open:after{clip-path:polygon(0 0,50% -60%,100% 0);background:#d9bc86;inset:-1px 0 0}.letter.open{background:#c9aa78}.letter.open:before{inset:-34% 0 40%;background:#ecd49d;clip-path:polygon(0 47%,50% 0,100% 47%,100% 53%,0 53%)}.letter.seen{filter:brightness(.84) saturate(.73)}.letter:hover{transform:translateY(-3px)}.postnum{position:absolute;bottom:9%;left:8%;font:italic bold 17px Georgia}.stamp{position:absolute;right:6%;top:8%;border:2px dotted #f5e8c5;background:#a75238;color:white;padding:2px 5px;font:14px Georgia}footer{padding-top:12px;padding-bottom:24px}footer div{border-top:1px solid #b3b59f;padding-top:12px;display:flex;justify-content:space-between;color:#5e6a58}.reader{position:fixed;inset:0;margin:auto;background:var(--paper);color:var(--ink);width:min(580px,92vw);max-height:84dvh;border:2px solid var(--line);padding:clamp(20px,4vw,36px);border-radius:9px;box-shadow:7px 9px #243b3029}.reader::backdrop{background:#27382b47}.reader .top{display:flex;align-items:center;justify-content:space-between}.reader h2{font:bold clamp(26px,3.5vw,37px)/1.15 Georgia;margin:25px 0}.actions{display:flex;gap:8px;flex-wrap:wrap}.practice{background:#28503b;color:white}select{padding:5px;background:var(--paper);border-radius:4px}.time{font:bold 28px ui-monospace,monospace}.answer{border-top:1px dashed #949b80;margin-top:20px}.answer h3{font-size:13px;color:#916044}.answer p{font:18px/1.58 Georgia;margin-top:4px}.back{font-size:13px}.reader[open]{animation:appear .18s ease-out}@keyframes appear{from{transform:translateY(10px);opacity:.3}}
+@media(max-width:740px){header{height:66px}.scene{height:590px}.intro{left:6%;top:3%;max-width:88%}.intro h1{font-size:clamp(25px,7.2vw,42px);margin:10px 0 8px}.intro p{font-size:13px}.box{width:215px;height:305px;right:12%;bottom:6%}.grid{grid-template-columns:repeat(2,1fr);gap:24px 14px}.edition{font-size:9px}.section{padding-top:22px}.boxfoot{margin-bottom:11%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+#aceGuide{border-top:1px dashed #949b80;margin-top:16px;padding-top:12px;font-size:14px;line-height:1.55}#aceGuide summary{cursor:pointer;font-weight:700}.prompt{padding-left:14px;border-left:3px solid #95ad94}@media(max-width:540px){header .brand{font-size:clamp(12px,3.4vw,18px);gap:6px}header .edition{font-size:8px;padding:5px}}
+</style>
+<header><div class="brand"><span class="brandmark" aria-hidden="true">✉</span>TABLE TOPICS POST</div><span class="edition">TABLE TOPICS CLUB</span></header>
+<main><section class="scene" id="scene"><svg class="street" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true" id="street"></svg>
+<div class="intro"><h1>TABLE TOPICS POST</h1><h2>Impromptu speaking practice</h2><ol aria-label="How to practise"><li>Post a topic.</li><li>Open a letter.</li><li>Tell your story.</li></ol></div>
+<form class="box" id="form" data-api="https://xlinsist-table-topics-post.excellentechidna33.chatgpt.site/api/topic"><span class="cap"></span><span class="boxname">POST OFFICE</span><span class="slot"></span><div class="plaque"><label for="topic">Your topic</label><input id="topic" value="friendship" placeholder="Enter any topic" maxlength="200" required autocomplete="off" spellcheck="false"><div class="controls"><button type="button" class="dice" id="dice" title="Roll a topic from the library" aria-label="Random topic">⚄</button><button class="confirm" type="submit">Confirm →</button></div><div class="error" role="status" id="error"></div></div><span class="boxfoot" aria-hidden="true">✦</span></form></section>
+
+<section class="section" hidden id="mail"><div class="heading"><div><div class="kicker" id="mailTopic">FRIENDSHIP</div><h2 tabindex="-1" id="mailtitle">Your letters</h2></div><div class="mail-nav"><span id="count"></span><button id="changeTopic" class="back">Change topic</button></div></div><details id="aceGuide"><summary>How to ACE a table topic</summary>
+<div class="prompt"><p>Take a breath and ask yourself, “What’s the one thing I want people to remember?” Pick a moment or an example that helps you make that point. Speak as if you’re talking to a friend. To shape your answer, choose one technique from each part of ACE.</p>
+<h3>A · Attention-Grabbing Beginning</h3>
+<ol><li>Tell a brief story that introduces the topic.</li><li>Invite your listeners to imagine a scene or recall a familiar situation.</li></ol>
+<h3>C · Clearly Structured Main Content</h3>
+<ol><li>State your main point, explain it with an example, then return to it in fresh words.</li><li>Tell a story, then sum up what it shows about the question.</li></ol>
+<h3>E · Enlightening Ending</h3>
+<ol><li>Close with a short quotation that reinforces your point. Give credit to the person who said it.</li><li>Connect your experience to a broader idea your listeners can take into their own lives.</li></ol>
+</div></details><div class="grid" id="grid"></div></section></main>
+<footer><div class="mono"><span>TABLE TOPICS POST</span><span>TABLE TOPICS · OFFLINE</span></div></footer>
+<dialog id="reader" class="reader" aria-labelledby="question"><div class="top"><span class="kicker" id="ref"></span><button id="back" class="back">Back to letters ↩</button></div><h2 id="question" lang="en"></h2><div class="actions"><button class="practice" id="practice">▷ Practice</button><button id="sample" aria-expanded="false" aria-controls="answer">Show sample answer</button></div><p id="clock" class="time" hidden></p><p id="status" role="status"></p><div class="answer" id="answer" hidden></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+// A street printed in a small palette, with shop windows, striped awnings and pollarded trees.
+const shop=(x,y,w,color)=>`<g transform="translate(${x} ${y})" stroke="#606752" stroke-width="2"><path fill="${color}" d="M0 0h${w}v185H0z"/><path fill="#aeaa85" d="M-4 -6h${w+8}v8H-4z"/>${[.12,.55].map(f=>`<g transform="translate(${w*f} 13)"><rect width="${w*.30}" height="36" fill="#a6baaa"/><path d="M0 18h${w*.30}m-${w*.15} -18v36" fill="none"/></g>`).join('')}<path fill="#f6deb5" d="M-3 68h${w+6}l9 22H-12z"/>${Array.from({length:7},(_,i)=>`<path fill="#e77f72" stroke="none" d="M${i*w/7} 69h${w/14}l-1 20h-${w/14+1}z"/>`).join('')}<rect x="9" y="94" width="${w*.49}" height="70" fill="#a6d6dc"/><rect x="${w*.62}" y="94" width="${w*.29}" height="89" fill="#738e7c"/><path d="M14 136h${w*.43}" /></g>`;
+const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-9 0l8-119h9L9 0z" fill="#80795b" stroke="#526449" stroke-width="3"/><path d="M1-75l-29-28m33 13l27-33" stroke="#80795b" stroke-width="7"/><path fill="#9ed684" stroke="#5d9668" stroke-width="2" d="M-15-93c-26 9-48-11-43-32-17-8-14-37 4-43-5-22 15-37 34-32 10-24 40-27 52-7 26-6 41 15 35 34 24 12 18 36 4 45 2 29-23 41-46 32-10 9-27 10-40 3z"/><path d="M-45-146q8-13 16-10m9-29q10-10 18-7m39 61q9-4 11-14m-71 33q10 6 18 1" fill="none" stroke="#73ac69" stroke-width="3"/></g>`;
+$('street').innerHTML=`<defs><pattern id="grain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="3" r=".7" fill="#7baaad" opacity=".06"/></pattern></defs><rect width="1200" height="500" fill="#d6f2ff"/><circle cx="1008" cy="77" r="44" fill="#ffda67"/><g fill="#ffffff" stroke="#b9dfef" stroke-width="2"><path d="M506 74q5-17 26-14 11-33 42-16 15-6 23 10 24-1 25 20z"/><path d="M870 109q9-17 27-13 11-28 39-13 17-4 24 12 15-2 21 14z"/></g><g fill="#bee6ce"><path d="M0 309l103-48 62 22 130-35 96 25 100-52 151 52 93-43 93 27 109-40 163 33v180H0z"/></g>${shop(-53,320,130,'#b7e3d7')}${shop(86,338,151,'#ffd7aa')}${shop(244,332,139,'#ffeba9')}${shop(433,321,133,'#c0e2e9')}${shop(672,280,141,'#ffcdba')}${shop(970,225,137,'#ffd9ab')}${shop(1111,210,131,'#cee5c9')}<path d="M0 447L1200 378v122H0z" fill="#e9e9dc" stroke="#83826b" stroke-width="2"/><path d="M0 478l1200-83v11L0 493z" fill="#b2c9bf" stroke="#727965" stroke-width="2"/><path d="M0 494l1200-88v94H0" fill="#c2d3d9"/>${tree(32,443,.83)}${tree(400,424,.62)}${tree(620,423,.86)}${tree(1153,396,1.18)}<g stroke="#596652" stroke-width="3" fill="none"><path d="M503 439v-157m-8 1h16l5-26h-26zm-8-27 11-10 11 10z" fill="#dfd7ad"/><path d="M316 452v-17m62 15v-17m-68-3 75-3m-74-6 74-3m-77 17 80-3" stroke-width="5"/></g><rect width="1200" height="500" fill="url(#grain)"/>`;
+// Each letter contains a question followed by its A, C and E sections.
+const catalog={
+  "friendship": [
+    [
+      "What small risk would you take to start a friendship?",
+      "Think back to lunch on your first day at a new job. Who did you sit with? I remember looking down at my phone and hoping nobody could tell I had nowhere to sit.",
+      "Instead I asked the woman ahead of me, “Mind if I sit with you? I don't know anybody here yet.” That last part felt a bit embarrassing. She could have said she was waiting for somebody. As it happened, she'd started on Monday and was still eating lunch alone too. We spent most of lunch trying to work out which bus would get us home.",
+      "I'd take that small risk again. Admitting you could use some company gives someone else an easy way to say they could use some too."
+    ],
+    [
+      "How do you decide when to give a friend advice and when to simply listen?",
+      "A friend rang me after a rough meeting at work. About a minute into the call, he stopped me. “Could I finish telling you what happened first?” There I was, already telling him what to put in an email.",
+      "Fair question. I'd heard one problem and started fixing it. I put my laptop away and let him finish. It turned out he'd already sent the email. What was bothering him was that nobody in the meeting had backed him up. Once I understood that, I could actually be some help. I said, “That must have been a lonely room to sit in.” He talked for another ten minutes.",
+      "Now I wait until I know what part still hurts before I offer advice. Sometimes the part a friend needs help with is having to carry the whole thing alone."
+    ],
+    [
+      "When did a small gesture make you feel like you belonged?",
+      "Let me take you to my first choir practice. Everyone had their music open. I was still looking for the right page when the woman beside me moved her stand over. “Share mine?”",
+      "Everyone else knew when to sit, when to stand, even where to put their coats. I was still figuring out which piece we were singing. Halfway through, she actually did lose her place, and this time I put my finger on the line for her. By the end we'd made a whole series of little pencil marks together.",
+      "That's when I felt like a member of the choir. A welcome can get someone through the door. Giving them a small part to play makes it feel like their room too."
+    ],
+    [
+      "What makes you trust a friend with something important?",
+      "A friend and I once organized a dinner together. The morning of the dinner, I got a text from him. “I put the wrong time on the invitation. I've called everyone, but you might still get a couple of questions.”",
+      "What stuck with me was how easy it would have been for him to say there'd been a mix-up. I'd have believed him. Instead I knew exactly what had happened, who already knew, and what I needed to do. I even had time to warn the restaurant. Later, when I needed someone to handle the bookings for a much bigger event, he was my first call.",
+      "I trust the person who'll give me bad news while there's still time to act. That's what I want to know before I hand someone a bigger responsibility."
+    ],
+    [
+      "How can a disagreement change a friendship for the better?",
+      "A friend and I were planning a weekend away. I sent her my schedule and waited for a thank-you. What came back was, “Are we going on holiday or taking an exam?”",
+      "I was annoyed. I'd spent hours on it. Then she explained that what she wanted most was one morning when nobody needed her to be anywhere. Funny thing is, I'd done all that planning because I wanted her to have a break. We booked one place for dinner and left Saturday morning open. Over breakfast she asked which of the things on my list I was most excited about, and we went there together.",
+      "That argument gave us a question we still use when we make plans. What would make this a good day for you?"
+    ],
+    [
+      "What does a kind boundary sound like between friends?",
+      "One night I was putting my kids to bed when my phone lit up. A friend was asking, “Can I call you tonight?” I wanted to say yes. I also knew how I'd sound after ten.",
+      "I wrote back, “I'd like to hear about it. I've got fifteen minutes now, or we can take a walk tomorrow and have a proper talk.” I worried the time limit sounded cold. Her answer surprised me. “Tomorrow, please. I don't want to rush this.” When we met, I could give her my full attention. She didn't have to keep asking whether I needed to go.",
+      "A kind boundary tells a friend what they can actually count on. I'd much rather give somebody an honest fifteen minutes than a distracted hour."
+    ],
+    [
+      "How would you reconnect with a friend after years of silence?",
+      "Imagine scrolling through your phone and coming across an old school photo. There you are at lunch, next to someone you used to see every day. When did you two last speak? For me, it's been years.",
+      "I'd send her the photo with one question. “Remember how we used to split one lunch so we'd have enough left for chips?” I used to think my first message had to explain why I'd been quiet for so long. Every time I tried to write that message, it sounded so serious I put it off. This one I'd actually send. I can almost hear her reply. “You still owe me for those chips.”",
+      "After years of silence, I'd start with something we can still laugh about. The first message only has to make the next one easy."
+    ],
+    [
+      "Which adventure taught you something unexpected about a friend?",
+      "A few summers ago, two friends and I took our bikes out for the day. An hour from the station, I got a flat. The quietest of the three of us said, “I've got a patch. Want to learn?”",
+      "I wanted him to fix it. I was tired, everyone was waiting, and I had absolutely no idea what I was doing. He turned my bike over and asked me to listen while he squeezed the tube. I found the leak myself. Ten minutes later I was riding on a tire I'd patched, with a little help from a very patient teacher.",
+      "I'd known him for years without knowing he could teach. Sometimes it takes a change of plans to see a side of a friend that never comes up over coffee."
+    ],
+    [
+      "When has an honest friend helped you change your mind?",
+      "I came out of a team meeting feeling pretty pleased with myself. “Nobody had any ideas, so I kept things going,” I told a friend. She'd been there too. “How long did you give us?” she asked.",
+      "I honestly couldn't remember waiting at all. At our next meeting I tried something that felt ridiculous. I asked a question, took a sip of water, and kept quiet while I put the glass down. A colleague who hardly ever spoke suggested cutting a whole step from the project. We used her idea that afternoon.",
+      "My friend changed my mind about what silence means. Before I decide that people have nothing to say, I want to make sure I've given them time to say it."
+    ],
+    [
+      "Which everyday kindness would you like to thank a friend for?",
+      "Ever been the one person at a noisy table who missed what everybody just agreed to? That happens to me quite a lot. There's one friend who always thinks to text me the name of the café before we leave.",
+      "I used to nod along when people decided where we were going. Outside, I'd trail whoever looked most certain. One evening I mentioned this to her in passing. The next Friday my phone lit up with the address. She didn't ask me to explain it again or announce it to the group. I just got to walk there with everyone else.",
+      "I'd like to thank her for noticing what it costs me to keep asking. A small kindness means a lot when it lets someone take part with ease."
+    ]
+  ],
+  "love": [
+    [
+      "What small act makes you feel loved on an ordinary day?",
+      "Come home with me on a Thursday night. It's nine o'clock, my evening class has just finished, and I open the fridge. There's my dinner, right down to the roast potatoes that usually disappear first.",
+      "I once told my partner she could just leave me whatever was left in the pan. She said, “Oh, I put yours away before we sit down.” I'd pictured her scraping the pan after everyone had finished. That's the part I had wrong. While everybody's reaching for dinner and telling her about their day, she's already made room for the person who'll be coming home at nine.",
+      "What makes me feel loved on an ordinary day is finding out I crossed somebody's mind while they were busy living theirs."
+    ],
+    [
+      "When has loving someone meant giving them space?",
+      "The morning of my sister's driving test, I offered to be outside when she finished. “Could I just call you when I'm ready?” she asked. I nearly asked her to send me a quick text anyway.",
+      "Then I remembered my own test. The worst part had been walking out and seeing three people waiting to read my face. So I told her I'd be around and put my phone away. She called that evening. She'd failed, had a good cry, and gone for a walk. By the time we spoke she wanted to tell me about the part she'd done well.",
+      "Loving her that day meant letting her decide when the result became a conversation. Even good news, or bad news, can belong to someone for a while."
+    ],
+    [
+      "How would you show love to someone whose interests you don't share?",
+      "The first time my partner took me birdwatching, we stood beside a pond for five whole minutes. That was my limit. I leaned over and asked, “What exactly are we waiting for?”",
+      "He handed me the binoculars and pointed to a patch of reeds. There was a bird carrying a piece of grass almost as long as its body. We watched it drop the grass, go back and try again. On the way home he told me he'd been checking that spot all week. I still couldn't tell you the name of the bird. I could tell you exactly why he wanted to go back on Sunday.",
+      "That's how I'd show interest in something somebody loves. Ask them to show you the bit they'd hate to miss."
+    ],
+    [
+      "What does a good apology have to do with love?",
+      "One evening I kept my partner waiting outside my office for half an hour. “I'm sorry,” I said as I got in. “The meeting ran over.” She said, “I wish you'd told me before I left home.”",
+      "I'd been defending the part she already understood. The part I'd missed was the half hour she'd spent sitting in a car park with no idea where I was. I tried again. “You drove over for me. I could have texted you as soon as the meeting ran late.” The next time my boss asked for ten more minutes, I sent that message before I sat back down.",
+      "A good apology pays attention to what the other person went through. Love shows up in what they can count on you to do differently afterward."
+    ],
+    [
+      "How has your idea of a romantic evening changed?",
+      "Let me tell you what we did for our last anniversary. We put the kids to bed, took our good plates onto the balcony, and ate noodles straight from the takeaway boxes. The plates didn't even get dirty.",
+      "Ten years ago I would have felt we'd wasted the evening. I'd have wanted reservations and a picture of the two of us dressed up. This time my partner asked, “What's been making you laugh at work?” Half an hour later we were still out there, and I'd learned she did a pretty good impression of the office printer. I'd had no idea.",
+      "These days a romantic evening is one where I get to discover something about the person I already live with. We can do that over noodles."
+    ],
+    [
+      "Which words of affection are hardest for you to say?",
+      "Think about the last thing you say before you hang up on someone you love. With my dad, it's usually “Drive safe.” There's something else I want to say, and somehow it always catches in my throat.",
+      "One Sunday I finally said it just as we were about to hang up. Then I started talking about train tickets because the silence felt awkward. Dad interrupted me. “I miss you too. Sunday lunch is a bit quiet these days.” We'd talked every week for months, mostly about the car and the weather. That was the first time I knew which part of the week felt different for him.",
+      "“I miss you” is hard because it admits I need someone. Saying it gives them a chance to tell me they feel the distance too."
+    ],
+    [
+      "What can love look like when two people live far apart?",
+      "When my partner and I lived in different cities, he sent me a six-second recording from his bus stop. You could hear the rain, and then that familiar voice announcing his bus.",
+      "Our Sunday calls had started sounding like reports. We'd each list the important things we'd done, then try to remember what else was worth mentioning. That recording made me laugh because I knew exactly where he was standing. I sent back the sound of my kettle, the one he'd always complained was loud enough to wake the neighbors.",
+      "When you're far apart, it's easy to save up the big news and lose touch with the ordinary hours. Sometimes love is letting someone spend six of those seconds with you."
+    ],
+    [
+      "When have you felt loved by someone who disagreed with you?",
+      "I remember calling my mum to tell her I was leaving my job. I thought she'd say, “Good for you.” What she actually said was, “How long will your savings last?”",
+      "I explained my budget. She still thought I should stay another year. But on the morning of my first interview in the new field, she called and offered to practice with me. She spent twenty minutes playing a difficult customer and was surprisingly good at it. Afterward she said, “I know this matters to you. Ring me when you're done.” I walked into that interview feeling much less alone.",
+      "I felt loved because she could have doubts about my decision and still help me give it my best shot."
+    ],
+    [
+      "What would you put in a love letter that money couldn't buy?",
+      "A few years ago, my partner came with me to the hospital. I remember sitting at the reception desk with a pen in my hand. That's the afternoon I'd write to her about.",
+      "I kept skipping the same box. She noticed, pulled up a chair, and read the questions out loud while I wrote. There were people behind us and I felt silly needing help with my own address. She made it feel like the most ordinary thing in the world. What I'd write is, “You probably thought you helped me finish some paperwork. You also let me keep my dignity on a difficult day.”",
+      "A letter can give someone the half of a shared memory that only you got to live."
+    ],
+    [
+      "How do you keep a promise to someone you love when life gets busy?",
+      "One Friday night my son put a bag of flour on the kitchen counter. “For tomorrow,” he said. I'd promised him we'd bake bread. Then I looked at the work I still had to finish.",
+      "Before I said it, I asked him which part he'd been looking forward to. “Getting my hands sticky,” he said. He didn't care whether we spent all afternoon in the kitchen. So I measured everything before breakfast. We mixed one small loaf together, and it rose on the counter while I worked. When it came out of the oven, he pointed out the dent his thumb had made.",
+      "When time gets tight, I ask what the other person heard me promise. That's the part I need to find time for."
+    ]
+  ],
+  "family": [
+    [
+      "Which family tradition would you pass on, and why?",
+      "Come to a birthday dinner at our house and you'll hear the same question over dessert. We ask the person with the birthday, “Which day from this past year would you like us to remember?”",
+      "When my little cousin turned nine, we all expected him to mention the goal he'd scored at school. He picked the afternoon he learned to ride the bus with his granddad. He could even remember which stop he'd pressed the button for. We spent the rest of dessert hearing about an afternoon that none of us had thought to ask about. The football medal was already hanging up where everyone could see it.",
+      "I like a birthday tradition that lets the person having the birthday tell us what counted as a big day."
+    ],
+    [
+      "What would you ask an older relative if you had an afternoon together?",
+      "Picture my grandmother and me at her kitchen table. We've got a pot of tea and a whole afternoon. Here's the first thing I'd ask her. “Gran, what did you do for fun when you were my age?”",
+      "I've heard plenty about her first job and how hard she worked. What I can't picture is who she sat next to when the workday was over. Did they save up for a film, or did they stay and talk until someone had to catch the last bus? I'd leave the album on the shelf until she wanted it. The part I'm curious about probably never made it into a photograph.",
+      "We often ask older relatives how they looked after everybody else. I'd like to know what they looked forward to for themselves."
+    ],
+    [
+      "What makes a place feel like home to your family?",
+      "Our first night in the new flat, we sat on the floor to eat pizza. My brother tapped his glass like he was about to make a toast. “Okay,” he said, “whose turn is it to complain about the day?”",
+      "It's a joke in our family. Everybody gets one complaint at dinner, and nobody can offer solutions unless they're asked. Mine was that I'd packed the forks in a box marked bathroom. My dad complained about the stairs, and the youngest had a fairly serious complaint about the pizza toppings. Halfway through, I realized I'd stopped thinking about how strange the room looked.",
+      "For my family, home starts when we can tell the truth about our day and know somebody wants to hear it. We can do that sitting on the floor."
+    ],
+    [
+      "How can a family share chores more fairly?",
+      "My sister and I used to share a flat. One evening, over a basket of laundry, she said, “I washed the towels every time you asked.” I said, “Who do you think remembers to ask?”",
+      "We decided to try a different arrangement for a week. She took the towels from start to finish, including noticing when we needed clean ones. I did the same with the washing-up. On Thursday she bought detergent on her way home without either of us sending a message. That tiny change made a bigger difference to me than having her fold an extra basket. I could stop keeping a list in my head.",
+      "When a family divides up chores, remembering the work is part of the work. Give someone the whole job and the handover actually counts."
+    ],
+    [
+      "Which family story sounds different depending on who tells it?",
+      "My family once missed a train on holiday. Ask my dad about that morning and he'll tell you what five new tickets cost. Ask my brother and he'll tell you where to get a fantastic breakfast.",
+      "We were stuck at the station for two hours. Dad spent most of that time at the ticket window while my brother and I shared pancakes in the café. For years we teased Dad for never laughing at that story. Then he told us he'd been working out whether we still had enough money for the trip home. I finally understood why the pancakes never featured in his version.",
+      "Before I argue about which family story is right, I try asking where each person was standing when it happened."
+    ],
+    [
+      "When should a family rule change?",
+      "Growing up, I could tell you exactly where everyone in my family would be at seven. We'd be at the dinner table. Then my mum started working evenings, and at seven her chair was empty.",
+      "One Wednesday she came home and asked, “How was everybody's day?” We were all halfway to bed. That's when it struck me how little our dinner rule was doing for her. We started having breakfast together on the days she worked late. It was usually just toast, and some mornings we had ten minutes. But she heard about my brother's driving lesson from him that week.",
+      "I'd change a family rule when following it starts leaving somebody out of the very thing it was supposed to give them."
+    ],
+    [
+      "What did a younger family member teach you?",
+      "One afternoon my niece sat down beside me with two pencils. “Draw a horse with me.” I told her I couldn't draw horses. She looked down at hers. “Well, mine has five legs.”",
+      "I drew one. It looked a lot like a kitchen stool. I reached for the eraser, but she drew a little rider on its back and asked where they were going. We spent the next twenty minutes drawing places for two very strange horses to visit. I'd been worried about doing a decent drawing. She'd been waiting for somebody to play with.",
+      "She taught me to ask what the other person is actually inviting me to do. Sometimes being willing to join in matters far more than being any good at it."
+    ],
+    [
+      "How would you welcome someone new into a family gathering?",
+      "Picture being the new boyfriend at our Sunday lunch. Someone says, “Tell him about the blue suitcase!” Seven people start laughing. You've barely sat down, and you're already a whole story behind.",
+      "That was my cousin's boyfriend at his first lunch with us. I nearly said, “It's a long story.” Then I remembered sitting through a whole dinner with another family and understanding about half the jokes. So I gave him the short version. My uncle had spent a weekend wearing a stranger's hiking clothes because he'd grabbed the wrong bag. Our guest laughed and told us about the time his mum collected the wrong child from football practice. Now everybody wanted to hear that one.",
+      "To welcome someone, I'd explain the joke while it's still funny. That's often all it takes for them to join the conversation."
+    ],
+    [
+      "What would you save from your family's kitchen?",
+      "Let me read you one instruction from my mum's recipe notebook. “A mug of flour. The yellow mug.” Anyone else would need a measuring cup. Everyone in my family knows exactly which mug she means.",
+      "I once tried to type up her flatbread recipe so everyone could have a clean copy. I got as far as “add water” and had to ring her. How much? She said, “Enough so it feels like your earlobe.” We both laughed, but I tried it and knew exactly what she meant. I wrote that down in the margin beside a note my brother had left about burning the first one.",
+      "I'd save the notebook because a recipe tells me what to make, and those little notes tell me what it was like to learn together."
+    ],
+    [
+      "How do you stay close to family when your routines change?",
+      "Three weeks after I started working Saturdays, my sister mentioned her new job. “Hang on,” I said. “What new job?” I'd missed a few family lunches. I hadn't realized how much news came with lunch.",
+      "Apparently they'd talked about it over lunch. I couldn't change my shift, but I did have a walk to the bus every Saturday afternoon. I started calling her from that walk. Sometimes she'd pass the phone around the table. Sometimes she'd just tell me who'd argued over the last dumpling. It was ten noisy minutes, and by the next week I knew enough to ask how the new job was going.",
+      "When routines change, I look for a bit of time that already happens every week. It's easier to stay close when catching up has a place in the day."
+    ]
+  ],
+  "myself": [
+    [
+      "When do you feel most like yourself?",
+      "Last Sunday a friend asked me to give him a hand with a desk lamp. We sat down at his kitchen table, and the lamp promptly fell over. I pulled my chair a little closer.",
+      "My friend had already ordered another one. I asked if we could have ten minutes with the old one first. We tipped it over and found a screw rolling around inside the base. While he looked for a screwdriver, I tried explaining how I thought it all fitted together. I was wrong twice, and I didn't mind in the slightest. I could have spent the whole afternoon there.",
+      "I feel most like myself when I'm curious enough to forget how clever I sound. I pay attention to which people and places let me do that."
+    ],
+    [
+      "Which mistake taught you to laugh at yourself?",
+      "A few years ago, I walked into a meeting room, picked up a marker, and said, “Shall we start?” A woman looked up. “Sure. Are you the new accountant?”",
+      "I was there to run a writing workshop. My group was next door. My first instinct was to back out and hope nobody had seen my name badge. Then I pictured what they could see. Some stranger had just offered to take charge of their accounts with a green marker. I laughed, thanked them for stopping me, and went to find my room. I even told my group why I was a minute late.",
+      "That mistake taught me a question I still use when I'm embarrassed. If a friend did exactly this, how long would it take me to smile?"
+    ],
+    [
+      "What would you tell yourself on the first day of a new job?",
+      "My first morning at a new job, a colleague said, “Just put it in the usual folder.” You know that little nod you give when you don't want to look lost? I gave her one of those.",
+      "If I could go back, I'd tell myself to ask while the other person was still standing there. When I finally went over, she turned her screen round and showed me the folder in about twelve seconds. Then she spotted something more important. Nobody had given me access to it yet. All that time I'd spent looking busy hadn't brought me any closer to doing the job.",
+      "My first-day advice is to let people see what you need to learn. One honest question gives a colleague a chance to help you get started."
+    ],
+    [
+      "What is one habit you changed by making it easier?",
+      "At ten o'clock most nights, I used to get into bed and spot my book on the other side of the room. Six feet away. Apparently that was far enough for me to say, “I'll read tomorrow.”",
+      "One morning I put the book on my pillow. That evening I had to pick it up just to get into bed. I read two pages. The next evening I did the same thing, except this time I wanted to find out what happened and read a whole chapter. The change was small enough to work even on evenings when I was tired and had no ambition to improve myself.",
+      "If I want to repeat a habit, I make the first move easy enough for the most tired version of me."
+    ],
+    [
+      "Which compliment changed how you see yourself?",
+      "One afternoon a colleague asked me to hear her practice a presentation. When we finished, she said, “You make it easy to ask a stupid question.” It took me a moment to say thank you.",
+      "I'd felt I hadn't helped much. I didn't know more about the subject than she did. All I'd done was stop at a couple of slides and admit where I'd got lost. That gave her room to say she didn't really understand one of the charts either. We worked through it together, and she replaced it with a picture she could explain in her own words.",
+      "I used to think being helpful meant being the person with the answers. Now I also value being the person it's safe to be confused around."
+    ],
+    [
+      "What would you try if nobody expected you to be good at it?",
+      "Imagine we're all at a first singing lesson. The teacher plays a note and we sing it together. So far, I'd be fine. I sing along in the car all the time.",
+      "What stops me in a class is the moment the teacher says, “Let's hear you on your own.” I'd spend the whole song worrying about that one line. In my ideal first lesson we'd all try the same note, listen to the piano, and try again. I'd love to hear whether I could get a little closer the second time. That seems like an interesting thing to find out about my own voice.",
+      "Taking the pressure off would let me hear my progress. That's a good enough reason to try a first lesson."
+    ],
+    [
+      "How do you notice that you need a break?",
+      "Yesterday morning I read an email, went back to the top, and read it twice more. I still couldn't tell you what the sender wanted. Then a colleague asked, “Got a minute?”",
+      "That's usually my warning. When an ordinary request starts sounding unreasonable, I've probably been at my desk too long. I nearly fired off a sharp reply. Instead I told her I'd come by in ten minutes and walked downstairs to get some water. When I came back, her question took thirty seconds, and I could see what the email was asking too.",
+      "I try to take a break when I hear my own patience going. The person who asks the next question shouldn't have to tell me I'm tired."
+    ],
+    [
+      "Which object would you choose for a tiny museum about yourself?",
+      "Picture a museum with just one exhibit about me. You lean in, and under the glass there's a card from my coat pocket. On it are a bus route, the word “ginger,” and a question about streetlights.",
+      "On my walk home last week I noticed the lights on one side of the road came on first. I knew I'd forget to look it up, so I stopped and wrote it down. Later I saw the note while I was buying ginger for dinner. That's fairly typical of me. Practical errands and completely unnecessary questions get equal space on the card.",
+      "I'd choose it because the things we pause to notice can say as much about us as the things we finish."
+    ],
+    [
+      "When did you change your mind about something you thought defined you?",
+      "One evening at book club, the woman beside me asked, “Would you lead next month?” I nearly gave her the answer I'd been giving people for years. “I'm the quiet one. You want somebody else.”",
+      "But I loved that month's book, so I agreed to try. I brought one passage and asked everybody to pick a line that bothered them. Within minutes the room was talking, including two people who'd hardly spoken before. I mostly listened and asked what they meant. On the way home it occurred to me that I'd actually led a discussion in exactly the way I like being part of one.",
+      "I still call myself quiet. What I've changed my mind about is how many decisions I should let that one word make for me."
+    ],
+    [
+      "Which promise to yourself are you glad you kept?",
+      "At a family picnic last summer, I got everyone lined up for a photo. Before I could take it, a friend waved me over. “Get in this one.” She must have seen me hesitating.",
+      "That year I'd promised myself I'd stop taking every family photo. I could already think of three things I wouldn't like about the picture. But I passed the phone to someone at the next table and sat down by my dad. Months later he printed that photo. When I saw it on his shelf, the first thing I noticed was his hand on my shoulder. I'd almost kept that moment out of the picture altogether.",
+      "I'm glad I kept that promise. Someone who loves you may look at a photo and see something you would never think to look for."
+    ]
+  ],
+  "money": [
+    [
+      "What is the best small purchase you've ever made?",
+      "One morning at the station, I was leaning in so close to the train map that a friend asked, “Where are your glasses?” Back home in a drawer, of course. Perfectly safe and absolutely no use to me.",
+      "I had a habit of dropping them in my bag, loose, alongside my keys. After I'd scratched one pair I stopped taking them anywhere. That afternoon I spent a few dollars on a hard case. It lives in my bag, and now on the train I actually wear the glasses I paid quite a lot for. Last week I even spotted our platform change before the announcement.",
+      "That's my best small purchase. Before I buy something new, it's worth asking what would help me use something good I already own."
+    ],
+    [
+      "How do you decide whether something is worth saving for?",
+      "Last spring a friend came with me to look at folding bikes. I was in the shop working out how many paydays it would take when she asked, “Which trips would you actually use it for?”",
+      "I thought about the ride from the station to work. For a week I hired a bike for that stretch. On two mornings it was lovely. On three others I had a bag to carry or an errand on the bus route, and the bike would have been a nuisance. I decided to keep a little money for rentals and save the rest for something else.",
+      "Before I save for an expensive thing, I try fitting it into an ordinary Tuesday. That's when I find out how much I want to own it."
+    ],
+    [
+      "How would you plan a great day with a very small budget?",
+      "Imagine it's Saturday morning. You and a friend have ten dollars between you and the whole day free. I'd take my friend to the bus stop and ask, “Which end of this route have you never been to?”",
+      "We'd take sandwiches from home and ride there. Once we got off, each of us would get to pick one place to stop. My friend's likely to find a football pitch. I'd probably drag her into a secondhand bookshop. I'd set aside enough for the ride home and spend what's left on a snack we could split. Half the fun would be seeing where she chose to turn.",
+      "With a small budget, I'd put the money toward getting us somewhere new. We can give each other the interesting part of the day."
+    ],
+    [
+      "What did your first paycheck teach you?",
+      "The day I got my first paycheck, I took my mum out for noodles. When I opened the menu, I did something I'd never done before. I counted the price of lunch in hours on my feet.",
+      "I nearly picked a cheaper place. Then I remembered how many lunches she'd bought me without once telling me how long she'd worked to pay for them. I ordered her favorite side dish as well. On the bus home I looked at what was left and worked out how many shifts it would take to buy the headphones I wanted. Those could wait another week.",
+      "That paycheck gave prices a meaning I could feel. Once I could see the time behind the money, I wanted more say in what I exchanged it for."
+    ],
+    [
+      "When is it easier to talk about money with a friend?",
+      "A few of us were planning dinner in our group chat. I was quietly checking menu prices when a friend's message popped up. “Before anyone books, can we keep it under twenty each?”",
+      "Because she spoke up early, we still had choices. Someone suggested a sandwich place near the park. Somebody else offered their kitchen. We ended up cooking together, and nobody had to announce what was in their bank account. If she'd asked after we'd ordered, the same number would have felt like a complaint about somebody else's choice.",
+      "For me, money is easiest to talk about while the plan is still flexible. Naming what you can spend gives your friends a chance to make a plan everyone can enjoy."
+    ],
+    [
+      "Which gift taught you that price and value can be very different?",
+      "On the day I moved into my flat, my brother handed me a spare key wrapped in a piece of paper. “Keep the paper,” he said. He'd drawn me a map to the station, with a breakfast stop marked on it.",
+      "He'd tried the route himself while I was unpacking. Beside one turn he'd written, “If you see the big green sign, you've gone too far. I did.” On my first morning at work I was nervous enough to forget the name of my own street. But I knew exactly which way to go, and I had time for breakfast. That piece of paper stayed in my bag for months.",
+      "A gift feels valuable when it solves a worry the other person has taken the trouble to notice."
+    ],
+    [
+      "How has paying for convenience changed the way you use your time?",
+      "Thursday is my daughter's night to cook. For ages I missed the best part. I'd be in the supermarket after work, and by the time I got home she'd already served dinner.",
+      "One week I tried something different and paid to have the groceries delivered. When I got home she handed me a spoon and said, “Try this before I add more salt.” I hadn't realized how much of the evening I'd been missing. Now I order delivery on Thursdays when the fee fits our budget. I put the slot on the calendar because otherwise I know I'd fill that hour with another errand.",
+      "Paying for convenience feels worthwhile when I know who or what gets the time I've bought back."
+    ],
+    [
+      "What can sharing with neighbors save besides money?",
+      "One Saturday I knocked on my neighbor's door to borrow a ladder. “Of course,” she said. “What are you trying to reach?” I pointed to the curtain rail I'd been meaning to fix for three months.",
+      "She brought the ladder over and held it steady. It took us ten minutes, including the time I spent looking for the screw I'd just dropped. A few days later she asked if I'd take in a parcel. Before that we'd lived on the same landing for a year and barely got past hello. Borrowing the ladder made the second favor feel perfectly ordinary.",
+      "What sharing saved us was the awkwardness of making the first move. Once you've helped each other with something small, it's easier to knock again."
+    ],
+    [
+      "When did spending a little more make sense to you?",
+      "I spent part of a Saturday afternoon walking laps in a shoe shop. I was choosing between two pairs for work. The cheaper pair had started rubbing my heel, and I'd only had them on five minutes.",
+      "I tried the second pair and stood still the way I do at the checkout. I thought about the last hour of a Friday shift. That's when I usually start counting the minutes until I can sit down. The extra money was manageable, so I bought the pair I could barely feel. I wore them the next Monday and thought about my feet exactly once, on the way home.",
+      "I'll spend more when I can name the difference I'll feel on an ordinary day."
+    ],
+    [
+      "What does having enough money mean to you in everyday life?",
+      "Last month I went to make tea before work and the kettle gave up. I checked my bank balance over breakfast. There was enough left after the bills to pick up a new one on my way home.",
+      "A few years ago that same purchase would have meant doing sums in the supermarket. Could I put off buying detergent? Was my bus pass due this week? What I remember about that time is how many decisions one broken thing could set off. This time I still compared prices, but I could make the decision once and get on with my day.",
+      "For me, enough money means a small surprise can stay small. It's being able to replace the kettle and keep the rest of the week as planned."
+    ]
+  ]
+};
+const topics=Object.keys(catalog);
+const readByTopic=new Map(topics.map(topic=>[topic,new Set()]));
+let activeTopic='friendship';
+let activeLetters=catalog.friendship;
+let activeRead=readByTopic.get('friendship');
+let librarySelection='friendship';
+let current=0, started=null, ticker=null, previousButton=null;
+function returnView(){
+  stopTimer();
+  previousButton?.classList.remove('open');
+  previousButton?.focus({preventScroll:true});
+}
+function stopTimer(){
+  clearInterval(ticker);
+  ticker=null;
+  started=null;
+}
+function updateClock(){
+  const sec=Math.floor((performance.now()-started)/1000);
+  $('clock').textContent=[Math.floor(sec/60),sec%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+function displayAnswer(){
+  const [,opening,middle,ending]=activeLetters[current];
+  const parts=[[opening.startsWith('Imagine ')?'A · Imagine a scene':'A · Open with a story',opening],['C · Tell the story and draw a lesson',middle],['E · End with a broader insight',ending]];
+  $('answer').replaceChildren();
+  for(const [label,copy] of parts){
+    const h=document.createElement('h3'), p=document.createElement('p');
+    h.textContent=label; p.textContent=copy; p.lang='en';
+    $('answer').append(h,p);
+  }
+}
+function openLetter(i,button){
+  current=i;previousButton=button;
+  const seen=activeRead;
+  seen.add(i);
+  button.classList.add('open','seen');
+  button.setAttribute('aria-label',`Letter ${i+1}, read`);
+  $('count').textContent=`${seen.size} of 10 read`;
+  $('ref').textContent=activeTopic.toUpperCase()+' / '+String(i+1).padStart(2,'0');
+  $('question').textContent=activeLetters[i][0];
+  $('answer').hidden=true;$('sample').textContent='Show sample answer';$('sample').setAttribute('aria-expanded','false');
+  $('status').textContent='';$('clock').hidden=true;
+  $('practice').textContent='▷ Practice';
+  $('reader').showModal();$('reader').scrollTop=0;
+}
+function renderLetters(){
+  const seen=activeRead;
+  $('mailTopic').textContent=activeTopic.toUpperCase();
+  $('count').textContent=`${seen.size} of 10 read`;
+  $('grid').replaceChildren();
+  activeLetters.forEach((_,i)=>{
+    const button=document.createElement('button');
+    button.className='letter';
+    button.classList.toggle('seen',seen.has(i));
+    button.innerHTML=`<span class="postnum">No. ${String(i+1).padStart(2,'0')}</span><span class="stamp" aria-hidden="true">✦</span>`;
+    button.setAttribute('aria-label',`Letter ${i+1}, ${seen.has(i)?'read':'unread'}`);
+    button.onclick=()=>openLetter(i,button);
+    $('grid').append(button);
+  });
+}
+$('dice').onclick=()=>{
+  librarySelection=topics[Math.floor(Math.random()*topics.length)];
+  $('topic').value=librarySelection;
+  $('error').textContent='';
+};
+$('topic').oninput=()=>{
+  librarySelection=null;
+  $('error').textContent='';
+};
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const input=$('topic'), submit=e.currentTarget.querySelector('.confirm');
+  const topic=input.value.trim();
+  if(submit.disabled)return;
+  if(!topic){$('error').textContent='Enter a topic or roll the dice.';input.focus();return;}
+  try{
+    if(topic===librarySelection){
+      activeLetters=catalog[topic];
+      activeRead=readByTopic.get(topic);
+    }else{
+      submit.disabled=input.disabled=$('dice').disabled=true;
+      $('error').textContent='Writing ten letters…';
+      const response=await fetch($('form').dataset.api,{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({topic}),signal:AbortSignal.timeout(185000)
+      });
+      if(!response.ok)throw new Error(response.status===429?'The post office is busy. Please try again shortly.':'Generation is unavailable. Retry or roll the dice.');
+      const {letters}=await response.json();
+      if(!Array.isArray(letters)||letters.length!==10||!letters.every(row=>Array.isArray(row)&&row.length===4&&row.every(part=>typeof part==='string'&&part.trim())))throw new Error('The letters were incomplete. Please try again.');
+      activeLetters=letters;
+      activeRead=new Set();
+    }
+    activeTopic=topic;
+    renderLetters();
+    $('scene').hidden=true;$('error').textContent='';$('mail').hidden=false;
+    $('mailtitle').focus({preventScroll:true});$('mail').scrollIntoView({block:'start'});
+  }catch(err){
+    $('error').textContent=err.name==='TimeoutError'?'Generation timed out. Please retry.':err instanceof TypeError?'Could not reach the service. Retry or roll the dice.':err.message;
+  }finally{
+    submit.disabled=input.disabled=$('dice').disabled=false;
+  }
+};
+$('changeTopic').onclick=()=>{
+  $('mail').hidden=true; $('scene').hidden=false; $('topic').focus();
+};
+$('practice').onclick=()=>{
+  if(started!==null){
+    updateClock();stopTimer();$('practice').textContent='↻ Practice again';
+    $('status').textContent='Practice time: '+$('clock').textContent;return;
+  }
+  started=performance.now();$('status').textContent='';
+  $('clock').hidden=false;
+  $('practice').textContent='End practice';updateClock();ticker=setInterval(updateClock,150);
+};
+$('sample').onclick=()=>{
+  const show=$('answer').hidden;
+  if(show)displayAnswer();
+  $('answer').hidden=!show;$('sample').textContent=show?'Hide sample answer':'Show sample answer';
+  $('sample').setAttribute('aria-expanded',String(show));
+};
+$('back').onclick=()=>$('reader').close();
+$('reader').addEventListener('close',returnView);
+</script></html>

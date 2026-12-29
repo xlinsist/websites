@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
 <title>日语小站 · 入门课程与学习手帖</title>
-<meta name="description" content="从零开始学日语。跟着 60 节微课学习假名、发音和语法，或打开日语学习手帖，点读五十音，练习 72 条生活短句。">
+<meta name="description" content="从零开始学日语。跟着 60 节微课入门，点读五十音，练习 72 条生活短句。新标日初级上册 6 个单元、24 课，配有逐拍标音、课文朗读和语法讲解。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='12' fill='%23c8402f'/%3E%3Ctext x='20' y='29' fill='white' text-anchor='middle' font-size='25'%3Eあ%3C/text%3E%3C/svg%3E">
 <script>
 // Preserve bookmarks made when the notebook occupied this directory.
@@ -46,15 +46,16 @@ h1{font-size:1.4rem;letter-spacing:.055em;gap:12px;line-height:1.2}
 .section-title{gap:18px;line-height:1.4;margin-bottom:18px}
 .section-title h2{font-size:1.45rem;letter-spacing:.035em}
 .section-title::after{content:"";height:1px;background:var(--line);flex:1}
-.handbook{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.handbook{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .entry{position:relative;isolation:isolate;display:flex;align-items:center;min-height:208px;overflow:hidden;border-radius:22px;padding:28px 6.2%;transition:box-shadow .22s ease,transform .22s ease}
 .kana{background:#e0efea;color:#174f47;--soft:#376962}
 .phrases{background:#eae8f6;color:#3a3a64;--soft:#53577c}
-.entry h3{font-size:clamp(1.45rem,2.1vw,1.74rem);line-height:1.4;letter-spacing:.025em;margin:8px 0}
-.entry p{color:var(--soft);line-height:1.75;font-size:1rem}
+.textbook{background:#fae9d7;color:#793820;--soft:#8b4c32}
+.entry h3{font-size:clamp(1.19rem,2vw,1.54rem);line-height:1.4;letter-spacing:.025em;margin:8px 0}
+.entry p{color:var(--soft);line-height:1.75;font-size:clamp(.85rem,1.32vw,1rem)}
 .entry small{gap:7px;font-size:.91rem;font-weight:550;color:var(--soft)}
 .entry small svg{width:19px;height:19px}
-.art{position:absolute;z-index:-1;right:0;bottom:0;width:47%;height:auto;max-height:100%}
+.art{position:absolute;z-index:-1;right:0;bottom:0;width:min(44%,170px);height:auto;max-height:100%}
 .move{transition:transform .35s ease}
 footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16px;color:var(--muted);font-size:.88rem}
 .progress{gap:10px;font-variant-numeric:tabular-nums}
@@ -68,6 +69,10 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
  .phrases:hover .paw{transform:rotate(10deg)}
  .paw{transition:transform .32s;transform-origin:165px 143px}
 }
+@media(min-width:901px) and (max-width:1080px){
+ .art{width:40%}
+ .entry small{font-size:.83rem}
+}
 @media(max-width:980px){
  .course{min-height:278px}
  .landscape{width:94%}
@@ -75,11 +80,14 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
  .meta{font-size:.94rem;gap:9px}
  .handbook{gap:16px}
  .entry{min-height:186px}
- .entry p{font-size:.93rem}
- .art{width:45%}
+}
+@media(max-width:900px){
+ .handbook{grid-template-columns:1fr}
+ .entry h3{font-size:1.48rem}
+ .entry p{font-size:1rem}
+ .art{width:min(41%,218px)}
 }
 @media(max-width:820px){
- .art{width:41%}
  .course::before{background:linear-gradient(90deg,#fff0dae8,#fff0dac4 32%,transparent 60%)}
  .entry{padding:22px 20px}
 }
@@ -98,7 +106,7 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
  .copy h2{font-size:clamp(1.85rem,6.8vw,2.2rem);margin:7px 0}
  .meta{font-size:.89rem}
  .button{font-size:.92rem;padding:10px 17px;border-radius:10px;min-height:43px;margin-top:19px}
- .handbook{grid-template-columns:1fr;gap:14px}
+ .handbook{gap:14px}
  .section-title{margin-bottom:14px}
  .section-title h2{font-size:1.22rem}
  .entry{border-radius:18px;min-height:171px;padding:21px 6%}
@@ -202,6 +210,37 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
       <path d="M156 205q3-19 21-31l-1-29q-2-24 18-25q23-1 23 25l-1 60Z" fill="#fffaf0"/>
       <path d="M178 145q-1-22 16-23m-21 68q-7-10 4-16" stroke="#e3cfbc" stroke-width="2.5" stroke-linecap="round" fill="none"/>
       <g fill="#ef9d82"><ellipse cx="196" cy="151" rx="8" ry="6"/><circle cx="187" cy="140" r="3.2"/><circle cx="196" cy="136" r="3.2"/><circle cx="205" cy="140" r="3.2"/></g>
+     </g>
+    </svg>
+   </a>
+   <a class="entry textbook" href="./standard-japanese/">
+    <div>
+     <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>6 个单元 · 24 课</small>
+     <h3>新标日初级上册</h3>
+     <p>对照逐拍标音听朗读，<br>结合课文例句学语法。</p>
+    </div>
+    <svg class="art" viewBox="0 0 242 205" aria-hidden="true">
+     <circle cx="161" cy="173" r="107" fill="#f6cfaa"/>
+     <circle cx="161" cy="75" r="46" fill="#e26949"/>
+     <path d="M45 90h61m88-28h57m-37 13h31m-63 22h41" fill="none" stroke="#fff8e7" stroke-linecap="round" stroke-width="5"/>
+     <path d="M40 138Q83 121 124 66l22-1q37 52 86 73Z" fill="#548597"/>
+     <path d="M137 72Q150 101 157 110l-15-9 20 34 58 1q-40-22-74-70Z" fill="#325c73"/>
+     <path d="M91 104q15-15 33-38l22-1q15 20 33 39l-24-13 4 10-18-16-6 15-5-14-17 17 5-11Z" fill="#fff9eb"/>
+     <path d="M77 52q8-1 13 6 4-9 13-10m-47 20q6-1 10 4 3-6 9-7" stroke="#8d5135" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+     <g class="move">
+      <g transform="rotate(-6 133 157)">
+       <path d="M26 120q63-13 104 13 39-29 105-18v87q-56-9-94 11l-19 1q-46-19-96-7Z" fill="#883829"/>
+       <path d="M25 114q65-13 105 14 42-29 104-19v87q-48-7-102 11-50-17-107-7Z" fill="#c55538"/>
+       <path d="M32 110q54-14 98 15 41-31 97-21v86q-53-7-96 14-48-22-99-10Z" fill="#e7c698"/>
+       <path d="M37 101q50-14 93 19l1 77q-40-24-94-11Z" fill="#fffdf2"/>
+       <path d="M130 120q37-32 91-23v83q-50-8-90 17Z" fill="#fff4d9"/>
+       <path d="M130 120l1 77" stroke="#e2c8a2" stroke-width="3"/>
+       <g fill="none" stroke="#c5ac88" stroke-linecap="round" stroke-width="3.2">
+        <path d="M54 122q30-5 58 10m-58 4q30-5 58 10m-58 4q19-3 37 3"/>
+        <path d="M149 129q24-15 56-12m-56 26q24-15 56-12m-56 26q18-11 37-12"/>
+       </g>
+       <path d="M166 176q10-4 23-4v39l-11-6-12 10Z" fill="#d6432e"/>
+      </g>
      </g>
     </svg>
    </a>

@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f2">
+<title>桌球练习室 · 九关基础训练</title>
+<style>:root{
+  color-scheme:light;
+  --bg:#f6f7f3;--ink:#1b2a24;--sub:#65716b;--line:#e3e6de;--green:#086048;--deep:#104f40;--mint:#e2f1e8;--sun:#ffcb53;
+  --radius:18px;--gutter:clamp(22px,4.7vw,84px);
+}
+*{box-sizing:border-box}
+html{min-width:320px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft Yahei","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}
+button,input{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;background:none;border:none;padding:0;font-weight:500;transition:background .14s,color .14s,box-shadow .14s,transform .14s;user-select:none;-webkit-user-select:none;white-space:nowrap}
+button:disabled{cursor:default;opacity:.55}
+button:not(:disabled):active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid #dd9415;outline-offset:3px}
+svg,.icon{flex-shrink:0;display:block}
+.icon{width:20px;height:20px}
+[hidden]{display:none!important}
+::selection{background:#c1e6d8}
+.wrap{width:min(1300px,100% - 2 * var(--gutter));margin:0 auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.toolbar,.logo,nav,.toptools,.title,.actions,.lessonhead,.modalhead,.row{display:flex;align-items:center}
+.toolbar{height:76px}
+.logo{gap:10px;font-size:23px;letter-spacing:-.6px;font-weight:800;color:#123f32}
+.logo svg{width:46px}
+nav{gap:35px;margin-left:clamp(48px,6vw,105px);height:100%}
+nav button{font-size:16px;color:#66736c;position:relative;height:100%;font-weight:500}
+nav button.active{color:var(--green);font-weight:700}
+nav button.active:after{content:"";position:absolute;height:3px;bottom:-1px;left:3px;right:3px;border-radius:4px;background:var(--green)}
+.toptools{margin-left:auto;gap:28px}
+.toptools button{height:38px;color:#454f48;font-size:14px}
+.toptools .icon{width:19px;height:19px}
+main.wrap{display:grid;grid-template-columns:minmax(0,1fr) clamp(283px,23.3vw,320px);align-items:start;gap:clamp(20px,2.1vw,32px);padding:28px 0 32px}
+.play{min-width:0}
+.title{min-height:42px;gap:14px;margin:0 0 18px}
+h1{font-size:clamp(24px,2.1vw,30px);letter-spacing:-.5px;line-height:1.35;font-weight:750}
+.stage{height:32px;padding:0 13px;border-radius:8px;font-size:15px;color:var(--green);background:#dfeee5;gap:4px;font-weight:700}
+.stage b{font:700 17px Arial,sans-serif}
+.stage .icon{display:none}
+.actions{margin-left:auto;gap:8px}
+#assist{color:#49564f;gap:11px;font-size:14px;height:38px}
+.switch{display:block;width:36px;height:21px;border-radius:30px;background:#c6cdc7;position:relative}
+.switch:before{content:"";width:15px;height:15px;border-radius:100%;background:#fff;position:absolute;top:3px;left:3px;box-shadow:0 1px 2px #154f3b44;transition:transform .2s}
+[aria-checked=true] .switch{background:#0b7656}
+[aria-checked=true] .switch:before{transform:translateX(15px)}
+.divider{height:18px;border-left:1px solid #d9dfd7;margin:0 6px 0 12px}
+.square{width:36px;height:36px;border-radius:10px;color:#414f48}
+.square .icon{width:21px;height:21px}
+.table{position:relative;isolation:isolate;aspect-ratio:1110/610;width:100%;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;container-type:inline-size}
+.table:before{content:"";position:absolute;inset:1px 2px 0;border-radius:3.7%/6.5%;background:#251810;box-shadow:0 4px 0 #281a10,0 7px 8px #26210c26,0 14px 28px -11px #241e1252;z-index:-1}
+canvas{width:100%;height:100%;position:absolute;inset:0;display:block}
+#scene{cursor:grab}
+#scene.drag{cursor:grabbing}
+#scene.aim{cursor:crosshair}
+#hint,#timing,#shotBadge{position:absolute;color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#hint,#timing{bottom:17%;left:50%;transform:translateX(-50%);background:rgba(0,45,35,.61);box-shadow:inset 0 0 0 1px #ffffff12;backdrop-filter:blur(3px);border-radius:30px;min-height:2.65em;padding:.55em 1.28em;white-space:nowrap;font-size:clamp(12px,1.58cqw,16px);letter-spacing:.04em;gap:.62em;font-weight:500;text-shadow:0 1px 3px #002b2061}
+#hint .icon{width:1.27em;height:1.27em;color:#ffdb87}
+#hint:empty{display:none}
+#hint b{color:#ffdc83;font-weight:600}
+#shotBadge{left:8%;top:14%;background:#00392c9c;font-size:clamp(11px,1.54cqw,16px);border-radius:8px;padding:.42em .9em;gap:7px}
+#timing{display:grid;gap:6px;border-radius:12px;justify-items:center;white-space:nowrap;padding:1em 1.4em .6em}
+#band{position:relative;width:28cqw;height:10px;background:#ffffff40;border-radius:8px}
+#band b{position:absolute;left:40%;width:31%;height:100%;background:#66df92}
+#band i{width:4px;height:18px;position:absolute;top:-4px;left:0;background:#fff4ce;border-radius:4px;box-shadow:0 1px 2px #0008}
+.panel{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 3px 7px #212d1d03}
+.console{display:flex;align-items:center;justify-content:space-between;gap:clamp(14px,1.8vw,34px);padding:21px clamp(18px,1.8vw,30px);margin-top:23px;min-height:111px}
+.field{min-width:0;display:flex;flex-direction:column;gap:9px;align-self:stretch;justify-content:center}
+.fieldname,.fieldname .row{display:flex;align-items:center;gap:7px;font-weight:600;line-height:1.4;font-size:14px}
+.fieldname .icon{width:18px;height:18px;color:var(--green)}
+.fieldname strong{font:700 16px Arial;color:var(--green)}
+.fieldname small{font-size:13px;color:var(--sub);font-weight:500}
+.fieldname .value{margin-left:auto;font-size:14px;color:var(--green);font-weight:600}
+.console .field:first-child{flex:1;max-width:310px}
+.console .field.tempo{max-width:210px}
+.console .field.progress{flex:1;max-width:220px}
+.seg{display:flex;gap:2px;border-radius:10px;background:#f0f2ee;padding:3px}
+.seg button{height:34px;flex:1;font-size:14px;font-weight:500;color:#54615a;border-radius:8px;position:relative;gap:4px;padding:0 5px}
+.seg button[aria-pressed=true]{background:var(--green);color:white;font-weight:600;box-shadow:0 1px 3px #04382821}
+.seg .icon{width:14px;height:14px}
+.progress .fieldname{justify-content:space-between}
+.dotprogress{display:flex;align-items:center;justify-content:space-between;gap:5px;height:39px}
+.dotprogress i{border-radius:50%;aspect-ratio:1;width:15px;max-width:8%;display:grid;place-content:center;background:#e4e8e2}
+.dotprogress i.ok{background:#09835b}
+.dotprogress i.miss{background:#ee986d}
+.dotprogress .current{border:2px solid #0d8060;background:#fff}
+.ctrlsep{height:48px;width:1px;background:var(--line)}
+.buttons{display:flex;align-items:center;gap:12px}
+.btn{height:50px;gap:9px;padding:0 clamp(15px,1.5vw,25px);border:1px solid #d6ded6;border-radius:12px;font-size:16px;color:#284137;font-weight:600;background:white}
+.btn.primary{background:var(--sun);color:#302610;border-color:#f7bc34;box-shadow:0 2px 1px #e2902030;font-weight:700;min-width:148px;touch-action:none}
+.btn.primary.held{background:#ffb733;transform:translateY(2px);box-shadow:none}
+.btn.dark{background:var(--green);border-color:var(--green);color:white}
+.btn .icon{width:21px;height:21px}
+.btn.replay{padding:0 14px}
+#fire{-webkit-touch-callout:none}
+#guide{display:grid;grid-template-columns:.94fr 1.15fr 1fr;margin-top:16px;gap:22px;padding:20px 24px}
+.tip{position:relative}
+.tip h3{font-size:15px;display:flex;gap:8px;align-items:center;color:#214939;margin-bottom:8px}
+.tip .icon{width:18px;height:18px;color:#0c7556}
+.tip p{font-size:14px;line-height:1.7;color:#5d6961}
+#results{margin-top:13px;font-size:14px;color:#23503e;background:#e6efe8;padding:13px 18px;border-radius:13px;display:flex;gap:12px;align-items:center}
+#results b{white-space:nowrap}
+#results>span{line-height:1.7}
+#results button{margin-left:auto;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+aside .panel{padding:24px 16px 17px}
+.lessonhead{padding:0 8px;justify-content:space-between;align-items:baseline}
+h2{font-weight:700;font-size:19px;letter-spacing:.01em}
+.lessonhead small{color:var(--sub);font-size:13px}
+.lessonhead b{font:700 15px Arial;color:var(--green)}
+.meter{display:flex;gap:4px;margin:17px 8px 20px}
+.meter i{flex:1;height:5px;border-radius:3px;background:#e6ebe5}
+.meter i.on{background:#168165}
+.levels{display:grid;gap:6px}
+.level{width:100%;display:flex;justify-content:start;gap:14px;height:clamp(56px,4.88vw,69px);border-radius:12px;padding:0 13px 0 14px;line-height:1.4;text-align:left;font-size:16px;font-weight:550;transition:background .15s}
+.level .num{display:grid;place-items:center;color:#8a958d;font:600 16px/1 Arial,sans-serif;width:22px}
+.num .icon{width:18px;height:18px;color:#0d8561}
+.level.active{background:var(--deep);color:white;font-weight:700}
+.level.active .num,.level.active .icon{color:#ffda76}
+.level svg.drill{margin-left:auto;width:74px;height:44px;flex-shrink:1;min-width:36px}
+.range{display:flex;align-items:center;gap:10px;height:40px}
+.range button{height:30px;flex-shrink:0;width:30px;background:#eef3ef;color:#245a45;border-radius:9px}
+.range button .icon{width:16px;height:16px}
+.range input{width:100%;min-width:40px;accent-color:var(--green);cursor:pointer;height:30px;margin:0}
+.strength b{display:inline-block;width:4px;border-radius:3px;background:#e3e6df;align-self:flex-end}
+.strength b.lit{background:#148468}
+.strength{display:flex;gap:3px;height:19px}
+.hitview{position:relative;border-radius:50%;width:40px;height:40px;background:radial-gradient(circle at 35% 26%,#fff 15%,#f6f5ef 39%,#d5d5cc 78%,#999f92);box-shadow:inset 0 0 1px 1px #b8b9b1,0 2px 3px #36374822;flex:none}
+.hitview:before,.hitview:after{content:"";position:absolute;top:50%;left:12%;right:12%;height:1px;background:#8e999588}
+.hitview:after{transform:rotate(90deg)}
+.hitview i{z-index:1;position:absolute;transform:translate(-50%,-50%);width:18%;height:18%;border-radius:50%;background:#ee5135;box-shadow:0 0 0 1px #fff}
+.hitline{display:flex;align-items:center;gap:12px}
+.hitline .seg{flex:1}
+.keyrow{display:flex;gap:6px;align-items:center;font-size:14px;color:#65716b}
+.keyrow .icon{width:15px;height:15px}
+#side .settings{padding:22px}
+.settings .field{margin-top:24px}
+.settings .btn{width:100%;margin-top:18px;height:42px;font-size:14px}
+.settings p{font-size:14px;color:var(--sub);margin:20px 0 0;line-height:1.8}
+.settings .hitview{width:103px;height:103px;margin:14px auto 10px}
+.settings .hitview button{position:absolute;z-index:2;width:25%;height:25%;transform:translate(-50%,-50%);border-radius:100%}
+.settings .hitview button:not([aria-pressed=true]):before{content:'';width:8px;height:8px;border-radius:50%;background:#737c753f}
+.settings .hitview button:hover{box-shadow:0 0 0 2px #e4b85d}
+.feedback{flex:1;min-width:0}
+.feedback b{display:flex;gap:8px;align-items:center;font-size:18px;color:var(--green)}
+.feedback p{margin-top:4px;font-size:14px;color:var(--sub)}
+dialog{width:min(475px,92%);max-height:87vh;padding:24px;border:0;border-radius:20px;color:var(--ink);box-shadow:0 22px 80px #002e2555}
+dialog::backdrop{background:#102c2580;backdrop-filter:blur(4px)}
+.modalhead{justify-content:space-between;margin-bottom:14px}
+.modalhead h2{font-size:21px}
+#content h3{font-size:15px;margin:18px 0 5px}
+#content p{color:#536158;line-height:1.8;font-size:14px}
+#content .level{height:50px}
+#content .levels{gap:3px}
+#content .fieldname{margin-top:18px}
+#content .btn{height:44px;font-size:15px}
+#content .record{border-bottom:1px solid #edf0eb;display:flex;align-items:center;gap:8px;padding:10px 0;font-size:14px}
+#content small{font-size:13px;color:#78847b;margin-left:auto}
+#content .record .icon{color:var(--green);width:17px}
+#content .record b{font-size:13px;color:#496453}
+#content .buttons{justify-content:flex-end;margin-top:24px}
+#toast{position:fixed;bottom:34px;left:50%;transform:translateX(-50%);background:#173d32;color:white;padding:12px 20px;font-size:14px;border-radius:12px;box-shadow:0 4px 18px #10271e24;z-index:3;width:max-content;max-width:90vw;text-align:center;pointer-events:none}
+@media(hover:hover){
+  .toptools button:hover,nav button:hover,#assist:hover{color:#08815e}
+  .square:hover,.level:not(.active):hover,.range button:hover{background:#eaf1ea}
+  .btn:hover:not(:disabled){background:#f0f6ef}
+  .btn.primary:hover:not(:disabled){background:#ffc23d}
+  .btn.dark:hover:not(:disabled){background:#077256}
+  .seg button[aria-pressed=false]:hover{background:#e3e9e1}
+}
+@media(max-width:1210px){
+  :root{--gutter:3vw}
+  main.wrap{grid-template-columns:minmax(0,1fr) 264px;gap:19px}
+  .level{font-size:15px;gap:9px;padding:0 10px}
+  aside .panel{padding:20px 12px 14px}
+  .console{gap:15px;padding:17px 16px;min-height:103px}
+  .btn{font-size:15px;padding:0 15px;gap:6px;height:46px}
+  .btn.primary{min-width:118px}
+  .buttons{gap:9px}
+  #guide{padding:18px;gap:16px}
+  .fieldname{font-size:13px}
+  .fieldname small{font-size:12px}
+}
+@media(min-width:961px) and (max-width:1080px){
+  .console .field.progress{flex:.85}
+  .btn{padding:0 12px}
+  .buttons{gap:6px}
+  .console .btn.replay{font-size:0;gap:0;padding:0 11px}
+  .level{height:53px}
+  .console{gap:11px}
+}
+@media(max-width:960px){
+  .toolbar{height:66px}
+  main.wrap{display:flex;flex-direction:column;padding-top:20px;gap:16px}
+  .play,aside{width:100%}
+  aside .panel{padding:20px}
+  aside .levels{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .level{height:54px}
+  .stage .icon{display:block;width:15px;height:15px}
+  .title{margin-bottom:12px}
+  .console .btn.replay{font-size:0;gap:0;padding:0 12px}
+  .toptools{gap:18px}
+  .toptools button{font-size:13px}
+  nav{margin-left:35px;gap:22px}
+  .logo{font-size:20px}
+  .logo svg{width:39px}
+  .title .actions{gap:5px}
+  .console{gap:14px}
+  #side .settings{display:none}
+  #quickset{display:block!important}
+  #quickset .field{margin-top:15px}
+  #quickset .field:first-child{margin-top:0}
+}
+@media(max-width:740px){
+  .toptools span{display:none}
+  nav button{font-size:14px}
+  .toptools button{width:30px}
+  .toptools{gap:6px}
+  .ctrlsep{display:none}
+  .console{flex-wrap:wrap;gap:18px 28px;padding:16px 18px}
+  .console .field:first-child,.console .field.progress{max-width:unset;flex:1}
+  .console>.buttons{width:100%}
+  .console .buttons .btn{flex:1}
+  .console .buttons .btn.primary{flex:1.6}
+  #guide{display:flex;flex-direction:column;gap:13px;padding:18px}
+  .tip{display:flex;align-items:baseline;gap:14px}
+  .tip h3{font-size:14px;min-width:82px;white-space:nowrap;margin:0}
+  .tip h3 .icon{width:16px;height:16px}
+  .tip p{font-size:14px}
+  .table:before{box-shadow:0 3px 0 #281a10,0 6px 7px #26210c1f,0 8px 18px -8px #241e1252}
+  #hint,#timing{font-size:clamp(11px,2.6cqw,13px);bottom:15%;min-height:2.4em}
+  #shotBadge{font-size:11px}
+  aside .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feedback b{font-size:17px}
+  #results{gap:8px;flex-wrap:wrap;font-size:13px}
+  .stage{font-size:13px;height:29px;padding:0 10px}
+  .stage b{font-size:14px}
+  .title{gap:10px}
+  h1{font-size:22px}
+  .console .btn.replay{font-size:14px;gap:6px}
+}
+@media(max-width:590px){
+  :root{--gutter:14px;--radius:14px}
+  .toolbar{height:60px}
+  .logo{font-size:17px;letter-spacing:-.5px;gap:5px}
+  .logo svg{width:33px}
+  nav{margin-left:auto;gap:14px}
+  nav button{font-size:13px}
+  .toptools{margin-left:auto;gap:2px}
+  .toptools button{width:28px}
+  .toptools .icon{width:18px;height:18px}
+  main.wrap{padding-top:12px;gap:12px}
+  .title{gap:8px;min-height:38px;margin-bottom:10px}
+  .title .actions{gap:0}
+  h1{font-size:19px}
+  .divider{display:none}
+  .square{width:31px;height:32px}
+  .square .icon{width:18px;height:18px}
+  .stage{font-size:12px;gap:2px;padding:0 7px;border-radius:6px;height:26px}
+  #assist span{font-size:12px}
+  #assist{gap:6px;margin-right:6px}
+  .switch{width:30px;height:18px}
+  .switch:before{height:12px;width:12px}
+  [aria-checked=true] .switch:before{transform:translateX(12px)}
+  .console{margin-top:17px;gap:14px 19px;padding:15px}
+  .console .buttons .btn{height:44px;font-size:14px;padding:0 10px}
+  .console .buttons .btn .icon{width:18px;height:18px}
+  .fieldname,.fieldname .row{font-size:13px;gap:5px}
+  .fieldname .icon{width:16px;height:16px}
+  .field{gap:7px}
+  .seg button{font-size:13px;padding:0 3px}
+  .seg button .icon{display:none}
+  .dotprogress{gap:4px}
+  .dotprogress i{max-width:8.5%}
+  .console .field.locked{flex:0 0 88px}
+  .console .field.locked .fieldname{justify-content:center}
+  .console .field.locked .hitline{justify-content:center}
+  .console .field.wide{flex:1}
+  .console .field.wide+.ctrlsep+.field{display:none}
+  #guide{padding:15px;margin-top:12px}
+  .tip{gap:8px}
+  .tip h3{min-width:77px;gap:6px}
+  .tip p{font-size:13px}
+  #hint{font-size:11px;bottom:15%;letter-spacing:0;padding:.4em .85em;gap:.4em}
+  #timing{font-size:10px;bottom:12%}
+  #shotBadge{top:13%;font-size:10px;left:8%}
+  aside .panel{padding:17px 11px 12px}
+  aside .level{font-size:14px;font-weight:500;gap:6px;padding:0 9px;height:46px}
+  aside .level .num{font-size:13px;width:17px}
+  aside .level svg.drill{display:none}
+  h2{font-size:17px}
+  .meter{margin:12px 8px}
+  dialog{padding:17px}
+  .console .buttons.three .btn{font-size:13px;gap:4px;padding:0 8px;min-width:0}
+  .console .buttons.three .btn.replay{font-size:0;gap:0;flex:0 0 44px}
+}
+@media(max-width:405px){
+  #assist span{display:none}
+  .console{gap:14px 12px;padding:13px}
+  .progress .fieldname .icon{display:none}
+  .field.locked .fieldname .icon{display:none}
+}
+@media(max-width:365px){
+  :root{--gutter:10px}
+  .logo span{font-size:15px}
+  .logo svg{width:26px}
+  nav{gap:9px}
+  .toptools button{width:24px}
+  .toptools .icon{width:16px}
+  .title .stage{font-size:0;gap:0}
+  .title .stage b{font-size:14px}
+  h1{font-size:18px}
+
+}
+body.focus{background:#172c25}
+.focus header,.focus aside,.focus #guide{display:none}
+.focus main.wrap{width:min(96%,max(540px,(100dvh - 208px)*1.82));display:block;padding:10px 0}
+.focus .title{color:#fff;margin-bottom:10px}
+.focus .title button:not(.stage){color:white}
+.focus .title button:not(.stage):hover{background:#ffffff18}
+.focus .console{margin-top:15px}
+.focus .stage .icon{display:block}
+.focus #quickset{display:block!important}
+@media(max-height:550px) and (orientation:landscape){
+  .focus main.wrap{width:98%;display:grid;grid-template-columns:minmax(0,1fr) 28%;gap:10px}
+  .focus .play{display:contents}
+  .focus .title{grid-column:span 2;margin:0}
+  .focus .table{width:min(100%,(100dvh - 85px) * 1.82);margin:auto}
+  .focus .console{display:grid;grid-template-columns:1fr;width:100%;margin:0;gap:10px;padding:14px}
+  .focus .console .field{max-width:none}
+  .focus .console .buttons{display:grid;grid-template-columns:1fr}
+  .focus .ctrlsep,.focus .field.locked{display:none}
+  .focus #results,.focus #quickset{grid-column:span 2}
+  .focus .btn{height:39px}
+}
+#explain{font-size:14px;gap:7px;margin-right:16px;height:36px;color:#345248}
+#explain .icon{width:18px;height:18px}
+#explain:hover{color:var(--green)}
+.focus #explain{color:white}
+.instruction{width:min(560px,94%)}
+#sketch{width:100%;height:auto;position:static;display:block;border-radius:13px}
+#content .sketch-caption{color:#335448;margin-top:12px;font-weight:600}
+#content .instruction-note{display:flex;gap:8px;background:#f1f6ef;margin-top:16px;padding:12px;border-radius:10px;font-size:14px;color:#365b49}
+.instruction-note svg{width:17px}
+#quickset .hitview{width:92px;height:92px}
+#quickset .hitview button{width:32%;height:32%}
+@media(min-width:961px) and (max-height:840px){
+  .wrap{max-width:min(1300px,61vh + 740px)}
+  .toolbar{height:64px}
+  main.wrap{padding-top:16px}
+  .title{margin-bottom:12px;min-height:38px}
+  .console{margin-top:18px;padding-block:16px;min-height:100px}
+  .level{height:clamp(51px,7.3vh,63px)}
+  .levels{gap:5px}
+  .meter{margin-block:14px}
+  aside .panel{padding-block:20px 14px}
+}
+@media(max-width:730px){
+  #explain span{display:none}
+  #explain{width:31px;margin-right:6px}
+}
+@media(max-width:465px){
+  #assist span{display:none}
+  #explain{margin-right:5px}
+  #content .buttons{gap:8px}
+  #content .buttons .btn{padding:0 11px;font-size:14px}
+}
+@media(max-width:350px){
+  .square,#explain{width:28px}
+  #explain,#assist{margin-right:3px}
+  .title{gap:6px}
+}
+@media(max-width:365px){.console .field.locked .hitline{gap:5px}.console .strength{gap:2px}.console .field.locked{flex-basis:89px}.console .field.locked .fieldname{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap toolbar">
+    <div class="logo">
+      <svg viewBox="0 0 52 44" width="48" height="42" aria-hidden="true">
+        <g fill="#0b533f"><path d="M6 12h16l-3 4H3zM3 20h13l-1 4H0zM7 28h11l2 4H4z"/>
+        <circle cx="30" cy="22" r="20"/></g>
+        <path d="M17 20Q18 10 29 7" stroke="#94dbac" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g transform="rotate(-21 32 21)"><circle cx="32" cy="21" r="11" fill="#fffdf0"/><text x="32" y="27.6" font-family="Arial,sans-serif" font-weight="900" font-size="19" text-anchor="middle" fill="#12392f">8</text></g>
+      </svg>
+      <span>桌球练习室</span>
+    </div>
+    <nav aria-label="练习方式">
+      <button id="course" class="active">闯关练习</button>
+      <button id="free">自由练习</button>
+    </nav>
+    <div class="toptools">
+      <button id="history" aria-label="练习记录"><i data-i="chart"></i><span>练习记录</span></button>
+      <button id="help" aria-label="操作说明"><i data-i="help"></i><span>操作说明</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="play" id="play">
+    <div class="title">
+      <button class="stage" id="stage" aria-label="选择关卡"></button>
+      <h1 id="heading"></h1>
+      <div class="actions">
+        <button id="explain" title="实台图解" aria-label="实台图解"><i data-i="book"></i><span>实台图解</span></button>
+        <button id="assist" role="switch" aria-checked="true" aria-label="辅助线"><span>辅助线</span><b class="switch"></b></button>
+        <span class="divider"></span>
+        <button class="square" id="reset" aria-label="重置本关" title="重置本关"><i data-i="reset"></i></button>
+        <button class="square" id="expand" aria-label="专注模式" title="专注模式"><i data-i="expand"></i></button>
+      </div>
+    </div>
+    <div class="table" id="table">
+      <canvas id="surface" width="2220" height="1220" aria-label="模拟球台"></canvas>
+      <canvas id="scene" width="2220" height="1220" aria-label="球杆和球，可拖动操作"></canvas>
+      <div id="hint" role="status"></div>
+      <div id="timing" hidden><div id="band"><b></b><i></i></div><span>指针到绿区时松开</span></div>
+      <div id="shotBadge" hidden></div>
+    </div>
+    <div class="panel console" id="console"></div>
+    <div id="results" aria-live="polite" hidden></div>
+    <div id="guide" class="panel"></div>
+  </section>
+  <aside id="side"></aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalhead"><h2 id="dialogTitle"></h2><button class="square" aria-label="关闭" id="close"><i data-i="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+// Table coordinates measure the ball center. Motion runs independently of the display frame rate.
+const PoolSim = (() => {
+  const R = 16, W = 1000, H = 500;
+  const drag = 300, dt = 1 / 360;
+  const ranges = [0, 390, 540, 740, 1200, 1650];
+
+  function ball(p, vx = 0, vy = 0) {
+    return { x: p.x, y: p.y, vx, vy, sunk: false, fall: null };
+  }
+
+  function snapshot(b) {
+    return b && { x: b.x, y: b.y, sunk: b.sunk };
+  }
+
+  // A reduced model of the slide-to-roll transition. Greater cloth travel relative
+  // to remaining energy produces natural follow and gradually erases backspin.
+  // This is a teaching approximation, not a measured spin or cloth coefficient.
+  function roll(hit, travel, speed) {
+    const ratio = travel / Math.max(1, speed * speed / (2 * drag));
+    const natural = 0.348 * Math.min(1, ratio) ** 1.45;
+    if (hit === 'top') return 0.348 + 0.192 * Math.exp(-0.72 * ratio);
+    if (hit === 'bottom') return natural - 0.7 * Math.exp(-0.5 * ratio);
+    return natural;
+  }
+
+  function run({cue, object = null, angle = 0, power = 2, hit = 'center', factor = 1}) {
+    const a = angle * Math.PI / 180;
+    const v = Math.sqrt(2 * drag * ranges[power] * factor);
+    const white = ball(cue, v * Math.cos(a), v * Math.sin(a));
+    const target = object && ball(object);
+    const frames = [], rails = [];
+    let contact = null, distance = 0, t = 0;
+    let english = hit === 'left' ? 1 : hit === 'right' ? -1 : 0;
+    let event = false;
+    function save() {
+      frames.push({ t, cue: snapshot(white), object: snapshot(target) });
+    }
+
+    function cushion(b, side, nx, ny) {
+      const px = b.x < 250 ? 0 : b.x > 750 ? W : W / 2;
+      const py = b.y < H / 2 ? 0 : H;
+      if (Math.hypot(b.x - px, b.y - py) <= (px === W / 2 ? 28 : 34)) {
+        b.fall = { x: px, y: py, left: 24 };
+        b.vx = b.vy = 0;
+        event = true;
+        return;
+      }
+      const inward = -(b.vx * nx + b.vy * ny);
+      if (inward <= 0) return;
+      rails.push({ t, x: b.x, y: b.y, ball: b === white ? 'cue' : 'object', side });
+      event = true;
+      // The tangential impulse from side spin acts only on cushion contact.
+      const kick = b === white ? english * 0.4 * Math.exp(-distance / 3700) * inward : 0;
+      if (b === white) english *= 0.25;
+      const vx = b.vx + 2 * inward * nx - kick * ny;
+      const vy = b.vy + 2 * inward * ny + kick * nx;
+      const loss = Math.min(0.75, 0.93 * Math.hypot(b.vx, b.vy) / Math.hypot(vx, vy));
+      b.vx = vx * loss;
+      b.vy = vy * loss;
+    }
+
+    function move(b) {
+      if (b.fall) {
+        b.x += (b.fall.x - b.x) / b.fall.left;
+        b.y += (b.fall.y - b.y) / b.fall.left;
+        if (--b.fall.left === 0) {
+          b.sunk = true;
+          b.fall = null;
+          event = true;
+        }
+        return;
+      }
+      const old = Math.hypot(b.vx, b.vy);
+      if (!old) return;
+      const ux = b.vx / old, uy = b.vy / old;
+      const dx = ux ? ((ux < 0 ? R : W - R) - b.x) / ux : Infinity;
+      const dy = uy ? ((uy < 0 ? R : H - R) - b.y) / uy : Infinity;
+      const end = Math.max(0, old - dt * drag);
+      const free = (old * old - end * end) / (2 * drag);
+      // End the step on the rail rather than losing the excess travel.
+      const length = Math.max(0, Math.min(free, dx, dy));
+      const speed = length === free ? end : Math.sqrt(old * old - 2 * drag * length);
+      b.x += length * ux;
+      b.y += length * uy;
+      b.vx = speed * ux;
+      b.vy = speed * uy;
+      if (length >= dx) {
+        const left = ux < 0;
+        b.x = left ? R : W - R;
+        cushion(b, left ? 'left' : 'right', left ? 1 : -1, 0);
+      }
+      if (!b.fall && length >= dy) {
+        const top = uy < 0;
+        b.y = top ? R : H - R;
+        cushion(b, top ? 'top' : 'bottom', 0, top ? 1 : -1);
+      }
+    }
+
+    function collide(x, y) {
+      if (white.sunk || white.fall || target.sunk || target.fall) return;
+      let dx = target.x - white.x, dy = target.y - white.y;
+      const d = Math.hypot(dx, dy);
+      if (d >= 2 * R || d === 0) return;
+      const rvx = white.vx - target.vx, rvy = white.vy - target.vy;
+      const speed = Math.hypot(rvx, rvy);
+      if (!speed || dx * rvx + dy * rvy <= 0) return;
+      // Back up to the exact first point of contact, including glancing shots.
+      const along = (dx * rvx + dy * rvy) / speed;
+      const retreat = Math.sqrt(along * along + 4 * R * R - d * d) - along;
+      white.x -= retreat * white.vx / speed;
+      white.y -= retreat * white.vy / speed;
+      target.x -= retreat * target.vx / speed;
+      target.y -= retreat * target.vy / speed;
+      dx = (target.x - white.x) / (2 * R);
+      dy = (target.y - white.y) / (2 * R);
+      let normal = rvx * dx + rvy * dy;
+      let spin = 0;
+      if (!contact) {
+        contact = { t, x: white.x, y: white.y, fullness: Math.min(1, normal / speed) };
+        const incoming = Math.sqrt(speed * speed + 2 * drag * retreat);
+        white.vx *= incoming / speed;
+        white.vy *= incoming / speed;
+        normal *= incoming / speed;
+        if (!rails.length) {
+          const path = distance + Math.hypot(white.x - x, white.y - y);
+          spin = normal * roll(hit, path, incoming);
+        }
+      }
+      const impulse = normal * 0.986;
+      white.vx += (spin - impulse) * dx;
+      white.vy += (spin - impulse) * dy;
+      target.vx += impulse * dx;
+      target.vy += impulse * dy;
+      event = true;
+    }
+
+    const active = b => b && (b.fall || b.vx || b.vy);
+    save();
+    for (let i = 1; i <= 1440; i++) {
+      t = i * dt;
+      event = false;
+      const x = white.x, y = white.y;
+      move(white);
+      if (target) {
+        move(target);
+        collide(x, y);
+      }
+      distance += Math.hypot(white.x - x, white.y - y);
+      const done = !active(white) && !active(target);
+      if (done || event || i % 4 === 0) save();
+      if (done) break;
+    }
+    return { frames, contact, rails, distance };
+  }
+
+  return { run };
+})();
+
+// All table graphics use the same coordinates as the simulation, with 55 units for the rail.
+const TableArt = (() => {
+  const PAD=55, W=1110, H=610, PI=Math.PI, TAU=2*PI;
+  const circle=(g,x,y,r,color)=>{
+    g.fillStyle=color; g.beginPath(); g.arc(x,y,r,0,TAU); g.fill();
+  };
+  const gradient=(g,a,colors)=>{
+    const l=a.length===4 ? g.createLinearGradient(...a) : g.createRadialGradient(...a);
+    colors.forEach((col,i)=>Array.isArray(col)?l.addColorStop(...col):l.addColorStop(i/(colors.length-1),col));
+    return l;
+  };
+  const rounded=(g,x,y,w,h,r,color)=>{
+    g.fillStyle=color;g.beginPath();g.roundRect(x,y,w,h,r);g.fill();
+  };
+  const path=(g,pts,color,stroke=0)=>{
+    g.beginPath();
+    for(let i=0;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);
+    if(stroke){g.lineWidth=stroke;g.strokeStyle=color;g.stroke()}
+    else{g.closePath();g.fillStyle=color;g.fill()}
+  };
+  let seed=31415;
+  function random(){seed=seed*16807%2147483647;return seed/2147483647}
+  function wood(g,len){
+    const colors=['#482417','#66351e','#844826','#98502b','#924725','#803b1e','#622811','#55230f','#35190e'];
+    g.fillStyle=gradient(g,[0,-52,0,-20],colors);g.fillRect(0,-52,len,32);
+    // Fine wavy grain with occasional long darker streaks
+    g.save();g.beginPath();g.rect(0,-52,len,32);g.clip();
+    for(let i=0;i<380;i++){
+      const x=random()*(len+280)-280,y=-52+random()*33,d=random()*280+20;
+      g.beginPath();g.moveTo(x,y);
+      g.bezierCurveTo(x+d*.26,y+(random()-.5)*4,x+d*.7,y+(random()-.5)*3,x+d,y+(random()-.5)*4);
+      g.lineWidth=.25+random()**2*1.4;
+      g.strokeStyle=random()<.52?'rgba(45,11,0,'+random()*.35+')':'rgba(255,187,105,'+random()*.23+')';g.stroke();
+    }
+    g.restore();
+    g.fillStyle=gradient(g,[0,-53,0,-20],['#190d0c88',[.08,'#ffbe8260'],[.16,'#ffc48e12'],[.69,'#21070016'],[.78,'#ffd49540'],[.83,'#180805a0'],[.89,'#57220840'],'#0f0e0d']);
+    g.fillRect(0,-53,len,33);
+    for(let x=125;x<len;x+=125){
+      if(x===500)continue;
+      g.save();g.translate(x,-37);
+      path(g,[-5.8,0,0,-3.6,5.8,0,0,3.9],'#431905');
+      path(g,[-5.3,-.3,0,-3.6,5.3,-.3,0,2.9],gradient(g,[0,-4,0,4],['#fffdeb','#f9e9c4','#c69b5f']));
+      g.restore();
+    }
+  }
+  function cushion(g,start,end,corner1,corner2){
+    const a=start+(corner1?39:28), b=end-(corner2?39:28);
+    const c=corner1?21:8, d=corner2?21:8;
+    const pts=[a-c,-22,b+d,-22,b,0,a,0];
+    g.save();
+    g.shadowColor='#00241eba';g.shadowBlur=11;g.shadowOffsetY=4;
+    path(g,pts,'#014335');
+    g.shadowColor='transparent';
+    path(g,pts,gradient(g,[0,-23,0,0],['#042b22',[.08,'#03503d'],[.24,'#087a5b'],[.63,'#14996f'],[.86,'#29aa7e'],[.92,'#118861'],'#00573e']));
+    path(g,[a-c,-22,a,0,a+5,-3,a-c+5,-22],'#022d254b');
+    path(g,[b+d,-22,b,0,b-5,-3,b+d-5,-22],'#022d254b');
+    path(g,[a,-2,b,-2],'#58d79f80',.95);
+    g.restore();
+  }
+  function pocket(g,side){
+    g.save();
+    if(side){
+      rounded(g,-38,-54,76,34,5,gradient(g,[0,-54,0,-21],['#161915','#3a3931','#24221e','#120f0e']));
+      for(const dir of [-1,1]){
+        g.save();g.scale(dir,1);
+        g.fillStyle=gradient(g,[0,-54,0,-22],['#66431f','#e5c084','#97672f','#503310']);
+        g.fillRect(36,-52,3,28);g.restore();
+      }
+    }else{
+      g.beginPath();g.moveTo(-54,40);g.lineTo(-54,-17);g.quadraticCurveTo(-54,-54,-17,-54);
+      g.lineTo(40,-54);g.lineTo(40,-21);g.lineTo(24,-20);g.lineTo(-20,24);g.lineTo(-21,40);g.closePath();
+      g.fillStyle=gradient(g,[-47,-47,1,1],['#0d0f10','#363733','#272720','#141411','#100f0d']);g.fill();
+      g.save();g.clip();
+      g.lineWidth=1.6;
+      for(let i=0;i<4;i++){
+        g.beginPath();g.roundRect(-51+i*2,-51+i*2,145,145,34-i*2);
+        g.strokeStyle=['#ffffff24','#11090099','#ffffff10','#ffffff10'][i];g.stroke()
+      }
+      g.restore();
+      for(let i=0;i<2;i++){
+        g.save();if(i)g.transform(0,1,1,0,0,0);
+        g.fillStyle=gradient(g,[0,-54,0,-21],['#4c301b','#987347','#efce93','#81552a','#3a2412']);
+        g.fillRect(38,-53,4,31);
+        g.restore();
+      }
+    }
+    const x=side?0:-5, y=side?-12:-5, r=side?29:32;
+    g.translate(x,y);
+    circle(g,0,0,r+2,gradient(g,[0,-r,0,r],['#121110','#181716','#030504','#152e22']));
+    circle(g,0,0,r,gradient(g,[0,-r,0,r],['#050404','#282722','#312d25','#070908']));
+    circle(g,0,0,r-3,gradient(g,[0,-r,0,r],['#080808','#060707','#101110','#292721']));
+    circle(g,0,.6,r-5,gradient(g,[0,-7,0,0,4,r-5],['#030605','#040605','#070a09','#100f0b']));
+    g.restore();
+  }
+  function background(){
+    const c=document.createElement('canvas'); c.width=W*2;c.height=H*2;
+    const g=c.getContext('2d');g.scale(2,2);g.translate(PAD,PAD);
+    rounded(g,-55,-55,W,H,39,'#190f09');
+    rounded(g,-53,-53,W-4,H-4,37,gradient(g,[0,-55,0,555],['#a86235','#522715','#35190e']));
+    g.fillStyle=gradient(g,[470,200,20,500,250,600],['#14916e','#0c8764','#097859','#00503d']);
+    g.fillRect(-23,-23,1046,546);
+    g.save();g.beginPath();g.rect(-20,-20,1040,540);g.clip();
+    g.lineWidth=1.1;g.strokeStyle='#d1ffe035';
+    g.beginPath();g.moveTo(232,0);g.lineTo(232,500);
+    g.moveTo(232,352);g.arc(232,250,102,PI/2,PI*1.5);g.stroke();
+    for(const x of [232,500,768])circle(g,x,250,2.8,'#deffe54a');
+    for(let i=0;i<4;i++){
+      g.save();g.translate(i===1||i===2?1000:0,i>1?500:0);g.rotate(i*PI/2);
+      g.fillStyle=gradient(g,[0,0,0,25],['#00171050','#0639260a','#00312400']);
+      g.fillRect(0,0,1000,25);g.restore();
+    }
+    g.restore();
+    for(let i=0;i<4;i++){
+      g.save();g.translate(i===1||i===2?1000:0,i>1?500:0);g.rotate(i*PI/2);
+      wood(g,i%2?500:1000);
+      if(i%2)cushion(g,0,500,true,true);
+      else {cushion(g,0,500,true,false);cushion(g,500,1000,false,true)}
+      g.restore();
+    }
+    for(let i=0;i<4;i++){
+      g.save();g.translate(i===1||i===2?1000:0,i>1?500:0);g.rotate(i*PI/2);
+      pocket(g,false);
+      if(i%2===0){g.translate(500,0);pocket(g,true)}
+      g.restore();
+    }
+    // Seeded, low-contrast cloth fibres and rail texture, baked once.
+    const bits=g.getImageData(0,0,c.width,c.height),d=bits.data;
+    for(let j=0;j<d.length;j+=4){
+      const n=(random()+random()-1)*(d[j+1]>d[j]+35?19:7);
+      d[j]+=n;d[j+1]+=n;d[j+2]+=n;
+    }
+    g.putImageData(bits,0,0);
+    return c;
+  }
+  function ball(g,x,y,red=false,s=1,a=0){
+    if(s<=0)return;
+    g.save();g.translate(x,y);g.scale(s,s);
+    g.save();g.scale(1,.81);
+    circle(g,2,9,24,gradient(g,[1,7,6,2,9,24],['#001911dc','#00120db0','#00140e00']));
+    g.restore();
+    circle(g,0,0,16.4,gradient(g,[-5,-7,0,0,0,16.5],red?
+      ['#ff795b','#f64025','#d62312','#ac160c','#71170e']:
+      ['#ffffff',[.44,'#fffef4'],[.68,'#eeeadd'],[.88,'#c9c6b7'],'#8f9584']));
+    if(red){
+      g.save();g.rotate(a);circle(g,0,-1,8.7,'#fff9e6');
+      g.fillStyle='#211c17';g.font='bold 14px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('3',0,0);g.restore();
+    }
+    g.fillStyle=red?'rgba(255,255,255,.66)':'white';
+    g.beginPath();g.ellipse(-6,-10,4.8,2.2,-.45,0,TAU);g.fill();circle(g,-11,-6,1.3,'#ffffff85');
+    g.restore();
+  }
+  function cue(g,x,y,angle,back=0,offset=0,opacity=1){
+    g.save();g.globalAlpha=opacity;g.translate(x,y);g.rotate(angle*PI/180);g.translate(-16-back,offset);
+    const shape=[-820,-11,-10,-5.6,0,-5.6,0,5.6,-10,5.6,-820,11];
+    g.shadowColor='#00130ed9';g.shadowOffsetY=7;g.shadowBlur=9;
+    path(g,shape,'#41230c');g.shadowColor='transparent';g.clip();
+    const band=(a,b,r,colors)=>{
+      g.fillStyle=gradient(g,[0,-r,0,r],colors);g.fillRect(a,-15,b-a,30);
+    };
+    const black=['#080808','#493c31','#15110f','#1e1513','#060504'];
+    const gold=['#7b4820','#ffe8a2','#d69544','#f7bf57','#723c16'];
+    band(-820,-140,11,black);
+    band(-802,-798,11,gold);band(-793,-790,11,gold);band(-465,-460,9,gold);
+    band(-245,-12,7.2,['#845122','#e9ba7c','#ffe7b7','#f2cc93','#d4a060','#94501e','#432d0c']);
+    for(let i=0;i<10;i++){
+      const y=-5+i*1.1;
+      path(g,[-210,y*1.3,-175,y,-16,y*.88],'#7d421326',.48);
+    }
+    band(-450,-267,9,['#090806','#673517','#ad6434','#7d3717','#421a0a','#140d08']);
+    for(let i=-420;i< -290;i+=27){
+      path(g,[i,-10,i+19,0,i,10,i+4,0],'#dc974338');
+    }
+    band(-318,-235,8.6,black);
+    for(const i of [-319,-313,-275,-247,-239])band(i,i+(i===-275?6:2.6),8.5,gold);
+    path(g,[-236,-5,-155,-3,-236,-.5],'#3b1a0b');
+    path(g,[-236,1,-178,3,-236,5],'#572c0e');
+    band(-15,-4,5.8,['#7e715e','#f9f1d9','#fff6e8','#b3a48b','#726554']);
+    band(-4,0,5.8,['#162320','#86bbbb','#497a8b','#112f3c']);
+    g.restore();
+  }
+  return {W,H,PAD,background,ball,cue,circle,path,rounded,gradient};
+})();
+
+const shapes={
+  book:'<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1Zm0 0v14"/>',
+  chart:'<path d="M4 20V10m8 10V4m8 16v-7" stroke-width="2.6"/>',
+  help:'<circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.2c-1.2.9-2 1.2-2 2.3M12 17h.01" stroke-width="2"/>',
+  expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  collapse:'<path d="M9 4v5H4m16 0h-5V4m0 16v-5h5M4 15h5v5"/>',
+  reset:'<path d="M3.5 10a8.5 8.5 0 1 1 1.7 7m-1.7-12v5.3H9"/>',
+  close:'<path d="M5 5l14 14M5 19 19 5"/>',
+  arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+  down:'<path d="m6 9 6 6 6-6"/>',
+  check:'<path d="m4 12 5 5L20 6" stroke-width="2.6"/>',
+  done:'<circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/>',
+  speed:'<path d="M3.3 18a9.5 9.5 0 1 1 17.4 0M12 15l4-6M5 13h1m1-5 1 1m4-3v1m6 6h1"/><circle cx="12" cy="15" r="1.2"/>',
+  aim:'<circle cx="12" cy="12" r="7.6"/><circle cx="12" cy="12" r="2.6"/><path d="M1 12h4m14 0h4M12 1v4m0 14v4"/>',
+  flag:'<path d="M5 21V4c5-5 9 4 15 0v10c-6 4-10-5-15 0"/>',
+  lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v1"/>',
+  play:'<circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l5.3-3.5z" fill="currentColor" stroke-width="1.2"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/>',
+  mouse:'<rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 6v4"/>',
+  slide:'<path d="M2 12h20M6 8l-4 4 4 4m12-8 4 4-4 4"/>',
+  hand:'<path d="M8.5 12V4a1.6 1.6 0 0 1 3.2 0v7-3a1.6 1.6 0 0 1 3.2 0v3-2a1.6 1.6 0 0 1 3.2 0v3-1a1.6 1.6 0 0 1 3 0v3c0 4.5-2.5 7.5-7 7.5h-1c-2.6 0-4.5-1.3-6-3.4L3 12.6c-1.1-1.6 1.1-3.6 2.7-2.2l2.8 2.8"/>',
+  cue:'<path d="m3 18 14-14 2 2L6 21z"/><circle cx="20" cy="4" r="2.5"/><path d="m8 13 2.5 2.5"/>',
+  move:'<path d="M2 12h20M12 2v20M8 6l4-4 4 4m-8 12 4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/>',
+  minus:'<path d="M5 12h14"/>',plus:'<path d="M5 12h14m-7-7v14"/>',
+  bulb:'<path d="M8 17c0-4-3-4-3-9a7 7 0 0 1 14 0c0 5-3 5-3 9zM9.5 21h5"/>',
+  list:'<path d="M9 6h12M9 12h12M9 18h12M3 6h.6M3 12h.6M3 18h.6" stroke-width="2.2"/>',
+  replay:'<path d="M4 9a8.5 8.5 0 1 1 1 8M4 4v5h5"/><path d="m11 9 4.5 3-4.5 3z" fill="currentColor"/>'
+};
+function icon(key){
+  return '<svg class="icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+shapes[key]+'</svg>';
+}
+document.querySelectorAll('[data-i]').forEach(el=>el.outerHTML=icon(el.dataset.i));
+
+// Nine small course diagrams. Each diagram has its own gradient references.
+function thumbnail(k,active,id){
+  const p='t'+id+k,ink=active?'#ffdb78':'#5d8975';
+  const white=(x,y,r=10)=>'<ellipse cx="'+(x+.8)+'" cy="'+(y+r*.8)+'" rx="'+r+'" ry="2.9" fill="#112014" opacity=".16"/><circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+p+'w)" stroke="#263b2d" stroke-opacity=".14" stroke-width=".6"/>';
+  const ball=(x,y,r=10)=>white(x,y,r)+'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+p+'r)"/><ellipse cx="'+(x-3)+'" cy="'+(y-5)+'" rx="3" ry="1.5" fill="#fff" opacity=".6" transform="rotate(-28 '+(x-3)+' '+(y-5)+')"/>';
+  const stick='<path d="M0 17.8L36 18.5v3L0 22z" fill="url(#'+p+'c)"/><path d="M0 17.8h10v4H0z" fill="#6b351c"/><path d="M6 17.8h1.6v4H6z" fill="#f7c072"/><path d="M32 18.5h4v3h-4z" fill="#e3e7db"/><path d="M36 18.5h1.5v3H36z" fill="#517e8b"/>';
+  const mark=(x,y)=>'<circle cx="'+x+'" cy="'+y+'" r="2.5" fill="#ed6041" stroke="white" stroke-width=".6"/>';
+  const line=(d,extra='')=>'<path d="'+d+'" stroke="'+ink+'" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" '+extra+'/>';
+  const images=[
+    stick+white(52,20,10.8)+line('M6 11h24m-4-3 4 3-4 3M10 8l-4 3 4 3'),
+    white(13,20)+line('M27 20h20','stroke-dasharray="2.5 4"')+ball(60,20),
+    white(27,20)+ball(48,20)+line('M4 20h8m-4-4 4 4-4 4M61 20h7','stroke-dasharray="2 3"'),
+    white(15,20)+line('M30 20h34m-6-5 6 5-6 5')+mark(15,15),
+    white(55,20)+line('M40 20H6m6-5-6 5 6 5')+mark(55,25),
+    white(12,20,9)+white(36,20,9)+white(60,20,9)+mark(12,20)+mark(36,16)+mark(60,24),
+    [9,14,19,24,29].map((h,i)=>'<rect x="'+(6+i*13)+'" y="'+(34-h)+'" rx="2" width="8" height="'+h+'" fill="'+(i<3?['#a1cead','#69af8d','#398766'][i]:['#e5b451','#ea8a40'][i-3])+'"/>').join(''),
+    '<rect x="38" y="5" width="30" height="30" rx="5" fill="#cee6d5" stroke="#659b80" stroke-width="1.3" stroke-dasharray="3 2"/>'+line('M21 22l20-2','stroke-dasharray="2 4"')+white(15,24,9)+'<circle cx="53" cy="20" r="5" fill="#469472"/>',
+    white(35,20,12.5)+mark(29,20)+line('M49 7q20 11 3 20m0-6v6h6M19 32Q1 22 17 13m0 6v-6h-6')
+  ];
+  return '<svg class="drill" viewBox="0 0 72 40" aria-hidden="true"><defs><radialGradient id="'+p+'w" cx=".32" cy=".22" r=".82"><stop stop-color="#fff"/><stop offset=".5" stop-color="#f8f7ef"/><stop offset=".82" stop-color="#dfded5"/><stop offset="1" stop-color="#b0b4a9"/></radialGradient><radialGradient id="'+p+'r" cx=".28" cy=".23" r=".82"><stop stop-color="#ff8763"/><stop offset=".56" stop-color="#f23415"/><stop offset="1" stop-color="#ad2214"/></radialGradient><linearGradient id="'+p+'c" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#b5753b"/><stop offset=".35" stop-color="#ffdead"/><stop offset="1" stop-color="#ae6730"/></linearGradient></defs>'+images[k-1]+'</svg>';
+}
+
+const lessons=[
+  ['自由练习','球位、方向、力度和击球点都可调。','拖动球摆位，点台面瞄准。可以沿用上一杆的停点。','先摆一颗直线球，再逐渐增加角度和距离。'],
+  ['直出杆空杆','站姿、握杆、架手固定，瞄准母球中心。','沿直线慢拉、平送，在母球前停下。前 5 次慢，后 5 次中速。','往返算 1 次，10 次里至少 8 次走直线。'],
+  ['中杆直线推杆','近距离、中轻力，击打母球中心。','让杆头、母球中心和目标球中心排成一条直线。','正撞目标球，让它沿原线走。打偏先查出杆方向。'],
+  ['定杆实验','近距离直线球，球杆放平，击打中心。','从轻力逐档加到中力，观察撞球后母球停在哪里。','试完三档，找到母球停住或只微跟半颗球以内的一档。'],
+  ['跟杆实验','近距离直线球，击打母球中上点。','从轻到中逐档加力，出杆平顺，杆头自然向前送。','试完三档，正撞后母球继续向前。比较跟进距离。'],
+  ['缩杆实验','近距离直线球，击打母球中下点。','从小力开始，球杆放平、顺畅加速，别抬杆尾或挑杆。','试完三档，至少一杆能回缩。先求能缩，再求缩得远。'],
+  ['击球点对比','同一球位、直线方向、中轻力，球杆放平。','依次击打中心、中上、中下，其他动作保持一致。','打齐三个点，对比微跟、明显跟进和回缩三种停点。'],
+  ['力度五档','只摆母球，固定球位和方向，击打中心。','从轻到重各打一杆，再重复一轮，尽量复现相同力度。','每档打两次，总路程相差不超过 10%。碰库后的回程也要算。'],
+  ['走位落点','只摆母球，固定球位、中心击点和中轻力。','按目标区调整瞄准方向，避开袋口和库边，再出杆。','母球静止时球心落在 A4 大小的区域内，完成 A、B、C 三区。'],
+  ['加塞实验','中等力度，固定球距，垂直瞄准右侧库边。','先打中心，再水平偏左、偏右少许，别混入高低杆。','打齐三种击点，比较碰库后母球与原线的夹角。']
+];
+const details=[
+  '拖动白球和红球可以改变球距。点击白球前方瞄准，或拖动杆尾转向。选择击点和力度后击球，试着把 3 号球送入球袋。',
+  '下巴顺着球杆方向，握杆放松，架手稳住。让前臂自然摆动，先慢拉，再平顺送回。找一条台呢上的直线作参照，别碰到白球。',
+  '实台把两颗球摆成直线，相距约 7 个球直径。先看目标球中心，再确认皮头对准母球中心。击球后保持姿势，观察目标球偏向哪边。',
+  '正撞瞬间，母球若还处在无前后旋的滑动状态，就容易定住。轻推时，台呢摩擦可能让它在撞球前自然前滚。实台若总是跟进，先缩短球距再试。',
+  '皮头从中心向上移动约三分之一球半径。保持球杆接近水平，挥杆后自然延伸。实台跟距也受台呢速度和球距影响。',
+  '在皮头上擦好巧粉，从中心向下少许开始试。平顺地加速通过击球点。距离过长或杆速不够，后旋可能在碰撞前耗尽。',
+  '在台面上记住起始球位，每杆复原。保持杆速和球距一致，观察白球相对碰撞点向前或向后的距离。击点示意图从持杆者视角看。',
+  '实台可用库边的菱形标记记下每次停点。固定运杆节奏，逐渐增加后拉长度，再重复一轮。拖动球杆时，后拉距离会影响同一档内的初速。点选档位可用标准力度做对照。',
+  '在实台上想象一张 A4 纸大小的矩形。先把落点放在远离库边和袋口的位置，在近似相同的走球距离上换方向。以球停稳时的球心为准。',
+  '从持杆视角看，左塞是击打母球中心左侧，右塞相反。实台先只偏少许，观察回程偏角。此处简化了出杆偏移、弧线和台呢差异。'
+];
+const powers=['','轻','中轻','中','中重','重'];
+const spots={center:'中心',top:'中上',bottom:'中下',left:'左塞',right:'右塞'};
+const spotXY={center:[50,50],top:[50,33],bottom:[50,67],left:[33,50],right:[67,50]};
+const zones=[-18,18,0].map((a,i)=>({a,x:300+540*Math.cos(a*Math.PI/180),y:250+540*Math.sin(a*Math.PI/180),name:'ABC'[i]}));
+const pad=n=>String(n).padStart(2,'0');
+const limit=(n,a,b)=>Math.min(b,Math.max(a,n));
+const degree=n=>(n>0?'+':'')+n.toFixed(1)+'°';
+const balls=d=>(Math.abs(d)/32).toFixed(1)+' 颗球';
+const pt=(x,y)=>({x,y});
+const $=id=>document.getElementById(id);
+const last=a=>a[a.length-1];
+const simKey='pool-room-zh.v2';
+const records=Array.from({length:10},()=>({attempts:0,passed:false,last:'',items:{}}));
+let saved=true;
+try{
+  const prev=JSON.parse(localStorage.getItem(simKey));
+  if(Array.isArray(prev)&&prev.length===10)prev.forEach((v,i)=>{
+    if(typeof v?.attempts==='number' && v.items)records[i]=v;
+  });
+}catch{saved=false}
+function save(){try{localStorage.setItem(simKey,JSON.stringify(records))}catch{saved=false}}
+let L=1,selected=1,guideOn=true,mode='ready',power=2,hit='center',angle=0,pace=0,zone=0;
+let start,items={},tries=[],trail=[],sim=null,report=null,pose=null;
+let pull=null,grab=null,raf=0,timerId=0,msgId=0;
+function slots(){
+  if(L===6)return ['center','top','bottom'];
+  if(L===9)return ['center','left','right'];
+  if(L===8)return [0,1,2];
+  if(L===7)return [1,2,3,4,5];
+  if(L>=3&&L<=5)return [1,2,3];
+  return [];
+}
+const slot=()=>L===8?zone:L===6||L===9?hit:power;
+const required=()=>L===7?2:1;
+const has=k=>(items[k]?.length||0)>=required();
+const pending=()=>slots().find(k=>!has(k));
+const nameOf=k=>L===8?zones[k].name+' 区':spots[k]||powers[k]+'力';
+const setSlot=k=>{if(L===8)zone=k;else if(L===6||L===9)hit=k;else power=k};
+const doneCount=()=>records.slice(1).filter(r=>r.passed).length;
+const canAim=()=>[0,2,8].includes(L);
+const angleMax=()=>[180,0,18,0,0,0,0,0,30][L];
+const moment=()=>pace?520:920;
+
+function showToast(s){
+  $('toast').textContent=s;$('toast').hidden=false;
+  clearTimeout(msgId);msgId=setTimeout(()=>$('toast').hidden=true,2200)
+}
+function hint(s='',sym=''){
+  $('hint').innerHTML=s?(sym?icon(sym):'')+s:'';
+}
+function badge(s=''){
+  $('shotBadge').hidden=!s;
+  $('shotBadge').innerHTML=s;
+}
+function defaultHint(){
+  if(L===1)hint('按住球杆，向左拉再向右送','hand');
+  else if(L===2)hint('点击目标球或拖动球杆，调整方向','aim');
+  else if(L===8)hint('瞄准 '+zones[zone].name+' 区，让母球停在区内','aim');
+  else if(L===0)hint('拖动球摆位，点击台面瞄准','move');
+  else if(L===9)hint('观察母球碰库后的反弹方向','aim');
+  else if(L===6)hint('只换击球点，观察母球停点','aim');
+  else if(L===7)hint('在台面向左拉，松开出杆 · 也可点选力度','slide');
+  else hint('向左拉杆，松开击球 · 也可点选力度','slide');
+}
+function levelList(prefix='s'){
+  return '<div class="levels">'+lessons.slice(1).map(([title],j)=>{
+    const k=j+1;
+    return `<button class="level ${L===k?'active':''}" data-level="${k}" ${L===k?'aria-current="step"':''}><span class="num">${records[k].passed?icon('done'):pad(k)}</span><span>${title}</span>${thumbnail(k,L===k,prefix)}</button>`
+  }).join('')+'</div>'
+}
+function drawSide(){
+  if(L){
+    $('side').innerHTML=`<div class="panel"><div class="lessonhead"><h2>训练关卡</h2><small>已完成　<b>${doneCount()}</b> / 9</small></div>
+      <div class="meter">${records.slice(1).map(r=>'<i class="'+(r.passed?'on':'')+'"></i>').join('')}</div>${levelList()}</div>`;
+  }else{
+    $('side').innerHTML=`<div class="panel settings"><h2>击球设置</h2>${freeSettings()}<button class="btn" data-place="line">${icon('reset')} 恢复初始球位</button>
+      <p>拖动白球和红球可以摆位。点台面改变瞄准方向，或用方向键微调。进球后可以重新摆球。</p></div>`;
+  }
+}
+function guide(){
+  $('guide').innerHTML=lessons[L].slice(1).map((s,i)=>`<div class="tip"><h3>${icon((L?['lock','cue','flag']:['speed','cue','flag'])[i])}${(L?['固定不变','怎么打','成功标准']:['自由调节','怎么打','练习建议'])[i]}</h3><p>${s}</p></div>`).join('');
+}
+function enter(k){
+  cancelAction();L=k;if(k)selected=L;
+  start={cue:pt(k===8?300:k===1?414:k===9?575:380,250),object:k<=6?pt(k===1?680:610,250):null};
+  power=k===9?3:k>=3&&k<=5||k===7?1:2;
+  hit=k===4?'top':k===5?'bottom':'center';
+  angle=k===2?3:0;zone=pace=0;
+  items={};tries=[];trail=[];report=sim=null;
+  $('course').classList.toggle('active',!!k);
+  $('free').classList.toggle('active',!k);
+  $('stage').innerHTML=(k?'第 <b>'+pad(k)+'</b> 关':'练习台')+icon('down');
+  $('heading').textContent=lessons[k][0];
+  $('scene').className=canAim()?'aim':'';
+  $('reset').title=k?'重置本关':'重置球位';
+  $('reset').setAttribute('aria-label',$('reset').title);
+  $('quickset')?.remove();
+  if(!L)$('guide').insertAdjacentHTML('beforebegin','<div class="panel settings" id="quickset" style="display:none;margin-top:14px;padding:16px"></div>');
+  drawSide();guide();ready();
+}
+function ready(){
+  cancelAction();mode='ready';report=null;sim=null;
+  badge();defaultHint();controls();drawTable()
+}
+function seg(key,values,on,labels,show=false){
+  return '<div class="seg">'+values.map((v,i)=>`<button data-key="${key}" data-v="${v}" aria-pressed="${v===on}">${show&&has(v)?icon('check'):''}${labels[i]}</button>`).join('')+'</div>'
+}
+function field(title,ico,body,extra='',more=''){
+  return `<div class="field ${extra}"><div class="fieldname"><span class="row">${icon(ico)}${title}</span>${more}</div>${body}</div>`;
+}
+function progressField(){
+  const n=L===1?tries.length:slots().reduce((a,k)=>a+Math.min(required(),items[k]?.length||0),0);
+  const total=L===1?10:slots().length*required();
+  const dots=Array.from({length:total},(_,i)=>`<i class="${i<n?L===1&&!tries[i]?'miss':'ok':n===i?'current':''}"></i>`).join('');
+  return field(L===1?'直线练习':'本关进度','flag','<div class="dotprogress">'+dots+'</div>','progress','<small><strong>'+n+'</strong> / '+total+'</small>');
+}
+function angleField(){
+  return field('出杆方向','aim',`<div class="range"><button data-nudge="-1" aria-label="逆时针微调">${icon('minus')}</button><input id="angle" aria-label="出杆方向" type="range" min="${-angleMax()}" max="${angleMax()}" step="0.1" value="${angle}"><button data-nudge="1" aria-label="顺时针微调">${icon('plus')}</button></div>`,'','<span id="degrees" class="value">'+degree(angle)+'</span>');
+}
+function hitView(interactive=false){
+  const pos=k=>'left:'+spotXY[k][0]+'%;top:'+spotXY[k][1]+'%';
+  return `<div class="hitview"><i style="${pos(hit)}"></i>${interactive?Object.keys(spots).map(k=>`<button aria-label="${spots[k]}" aria-pressed="${hit===k}" data-key="hit" data-v="${k}" style="${pos(k)}"></button>`).join(''):''}</div>`;
+}
+function freeSettings(){
+  return field('击球点','aim',hitView(true)+seg('hit',Object.keys(spots),hit,Object.values(spots)))+field('击球力度','speed',seg('power',[1,2,3,4,5],power,powers.slice(1)));
+}
+function strength(){
+  return '<div class="strength">'+[1,2,3,4,5].map(v=>`<b class="${power>=v?'lit':''}" style="height:${4+v*3}px"></b>`).join('')+'</div>';
+}
+const button=(id,txt,key='',cl='',title='')=>`<button class="btn ${cl}" id="${id}" ${title?'title="'+title+'" aria-label="'+title+'"':''}>${key?icon(key):''}${txt}</button>`;
+function controls(){
+  const busy=mode==='demo'||mode==='play'||mode==='replay';
+  const consoleEl=$('console');
+  if(!L){
+    $('quickset').innerHTML=freeSettings();
+    drawSide();
+    document.querySelectorAll('.settings button').forEach(b=>b.disabled=busy);
+  }
+  if(mode==='result'){
+    const {title,desc,pass}=report;
+    let btns=[];
+    if(sim)btns.push(button('replay','回放','replay','replay','回放这一杆'));
+    const needsRetry=(L===8||L===7)&&!report.valid;
+    btns.push(button('retry',L===1||pass?'重新玩':L===8&&needsRetry?'重新瞄准':'重打','reset',needsRetry?'primary':''));
+    if(!L)btns.push(button('keep','继续练习','arrow','primary'));
+    else if(pass||L===1||L===2)btns.push(button('next',L===9?'查看成绩':'下一关','arrow','primary'));
+    else if(!needsRetry)btns.push(button('continue',L===8?'下一区':L===6||L===9?'下一击点':'下一档','arrow','primary'));
+    consoleEl.innerHTML=`<div class="feedback"><b>${icon(pass?'done':'flag')}${title}</b><p>${desc}</p></div><div class="buttons ${btns.length===3?'three':''}">${btns.join('')}</div>`;
+  }else{
+    let left,right;
+    if(L===1){
+      left=field('出杆节奏','speed',seg('pace',[0,1],pace,['慢速','中速']),'tempo');
+      right=progressField();
+    }else if(canAim()){
+      left=angleField();
+      right=L===8?field('目标落点区','flag',seg('zone',slots(),zone,['A','B','C'],true),'progress'):
+        field(L?'中杆 · 中轻力':spots[hit]+' · '+powers[power]+'力',L?'lock':'speed','<div class="hitline">'+hitView()+strength()+'</div>','locked');
+    }else if(L===6||L===9){
+      left=field('击球点','aim','<div class="hitline">'+hitView()+seg('hit',slots(),hit,slots().map(k=>spots[k]),true)+'</div>','wide');
+      right=progressField();
+    }else{
+      left=field('击球力度','speed',seg('power',slots(),power,slots().map(k=>powers[k]),true),L===7?'wide':'');
+      right=L===7?progressField():field('击球点','lock','<div class="hitline">'+hitView()+'<span>'+spots[hit]+'</span></div>','locked');
+    }
+    const btns=busy?button('stop',mode==='play'?'跳到结果':'结束播放','stop','dark'):
+      (L?button('demo','看示范','play'):'')+button('fire',L===1?'按住练节奏':'出 杆',L===1?'slide':'cue','primary');
+    consoleEl.innerHTML=left+'<div class="ctrlsep"></div>'+right+'<div class="buttons">'+btns+'</div>';
+    if(busy)consoleEl.querySelectorAll('.field button,.field input').forEach(el=>el.disabled=true)
+  }
+  const r=$('results');
+  r.hidden=true;
+  if(L===1&&tries.length){
+    r.hidden=false;
+    r.innerHTML='<b>直线达标 '+tries.filter(Boolean).length+' 次</b><span>目标 8 次。绿色为达标，橙色为偏离。</span>';
+  }else if(slots().length&&Object.keys(items).length){
+    r.hidden=false;
+    r.innerHTML='<b>本组对比</b><span>'+slots().filter(k=>items[k]).map(k=>nameOf(k)+'　'+items[k].join(' / ')).join('　 ·　 ')+'</span>';
+  }
+}
+function modal(title,html){
+  $('modal').classList.remove('instruction');
+  $('dialogTitle').textContent=title;$('content').innerHTML=html;
+  if(!$('modal').open)$('modal').showModal();
+  $('modal').scrollTop=0
+}
+function history(){
+  modal('练习记录',`<p>已完成 ${doneCount()} / 9 关　累计 ${records.reduce((n,r)=>n+r.attempts,0)} 次练习</p>`+lessons.map(([title],k)=>{
+    const r=records[k];
+    return `<div class="record">${r.passed?icon('done'):k?pad(k):'◇'}<span>${title}</span><small>${r.attempts?r.attempts+' 次':'未练习'}</small><b>${r.passed?'已通过':r.attempts?(k?'练习中':''):'—'}</b></div>`
+  }).join('')+`<p style="margin-top:15px">${saved?'成绩保存在此浏览器，示范和回放不计入。':'此浏览器未开放本地存储，成绩仅本次打开有效。'}</p>`);
+}
+function help(){
+  modal('操作说明',`<h3>${lessons[L][0]} · 实台练法</h3><p>${details[L]}</p><h3>空杆怎么练</h3>
+  <p>在球台向左拖约 3 颗球的距离，保持按住，沿原路送回。10 次中至少 8 次笔直即可过关。按住黄色按钮或空格键，在指针到绿区时松开，可单练节奏。节奏热身不计直线成绩。</p>
+  <h3>瞄准和出杆</h3><p>第 2、8 关和自由练习可以点台面瞄准，或拖动杆尾、滑动角度条、按左右键微调。第 3、4、5、7 关还可以向左拖动球杆，后拉越长，力度越大，松开即击球。点击出杆或按空格键。关闭辅助线可以独立瞄准。</p>
+  <h3>换关和重练</h3><p>点击标题左边的关卡编号或关卡列表可随时切换。右上角重置键重开本组，已通过的关卡会保留。示范不计成绩。右上角展开键可切换专注模式。</p>
+  <h3>实台与模拟</h3><p>网页用简化的摩擦、碰撞和旋转模型比较轨迹。距离以球的直径为单位。球距、台呢和杆速都会影响实际结果。动作要在实台复查。</p>`);
+}
+
+const {W,H,PAD,background,ball,cue,circle,path,rounded,gradient}=TableArt;
+$('surface').getContext('2d').drawImage(background(),0,0);
+const g=$('scene').getContext('2d');
+g.setTransform(2,0,0,2,2*PAD,2*PAD);
+function line(x,y,a,b,color,width=2,dashes=[]){
+  g.setLineDash(dashes);path(g,[x,y,a,b],color,width);g.setLineDash([])
+}
+function label(text,x,y,size=18,color='#fff'){
+  g.save();g.fillStyle=color;g.font='600 '+size+'px "PingFang SC","Microsoft Yahei",sans-serif';
+  g.textAlign='center';g.textBaseline='middle';g.shadowColor='#003f32aa';g.shadowOffsetY=2;g.shadowBlur=3;g.fillText(text,x,y);g.restore()
+}
+function ballLabel(name,b){
+  const sign=b.y<95?1:-1;
+  line(b.x,b.y+sign*27,b.x,b.y+sign*49,'#effff8a8',1.5);
+  label(name,b.x,b.y+sign*69,innerWidth<600?27:19)
+}
+function drawAim(c,o,ang){
+  const rad=ang*Math.PI/180,ux=Math.cos(rad),uy=Math.sin(rad);
+  let d=Math.min(ux>0?(1000-c.x)/ux:-c.x/ux,uy>0?(500-c.y)/uy:uy===0?2000:-c.y/uy);
+  if(o){
+    const along=(o.x-c.x)*ux+(o.y-c.y)*uy,offset=(o.x-c.x)*uy-(o.y-c.y)*ux;
+    if(along>0&&Math.abs(offset)<=32){
+      d=along-Math.sqrt(32**2-offset**2);
+      const x=c.x+d*ux,y=c.y+d*uy;
+      if(L!==1){
+        if(canAim()){
+          g.beginPath();g.arc(x,y,16,0,2*Math.PI);g.lineWidth=1.7;g.strokeStyle='#ffffffa6';g.stroke();
+          const dist=L===2?150:128;
+          line(o.x,o.y,o.x+(o.x-x)/32*dist,o.y+(o.y-y)/32*dist,'#ffe191c7',2.5,[7,8])
+        }
+      }
+    }
+  }
+  if(L===1){
+    line(0,c.y,c.x-15,c.y,'#ffffff77',2.1,[11,10]);
+    line(o.x+17,c.y,1000,c.y,'#ffffff77',2.1,[11,10]);d=o.x-c.x-18;
+  }
+  line(c.x,c.y,c.x+ux*d,c.y+uy*d,'#fcfff5da',2.6,[11,10]);
+}
+function target(z){
+  const {x,y,name}=z;
+  g.save();rounded(g,x-58.5,y-41.5,117,83,5,'#ffed992c');
+  g.lineWidth=3;g.setLineDash([8,5]);g.strokeStyle='#ffe89d';g.stroke();g.setLineDash([]);
+  label(name,x,y-60,21,'#ffe89d');circle(g,x,y,5,'#fff1af');
+  g.restore()
+}
+function trails(frame){
+  if(!sim||mode==='ready')return;
+  ['object','cue'].forEach(key=>{
+    if(!sim.frames[0][key])return;
+    g.beginPath();
+    for(let f of sim.frames){
+      if(f.t>frame.t)break;
+      g.lineTo(f[key].x,f[key].y);
+    }
+    g.strokeStyle=key==='object'?'#ffb386c7':'#ffffffbb';g.lineWidth=2.8;g.setLineDash(key==='object'?[6,6]:[]);g.stroke();g.setLineDash([]);
+  });
+  if(sim.contact&&frame.t>=sim.contact.t){
+    const {x,y}=sim.contact;
+    g.beginPath();g.arc(x,y,16,0,2*Math.PI);g.strokeStyle='#fff9b4aa';g.lineWidth=2;g.stroke()
+  }
+}
+function oldMarks(){
+  if(!guideOn)return;
+  for(const v of trail){
+    const {x,y,k}=v;
+    if(L===9){line(984,250,x,y,'#ffe29394',1.8,[6,6])}
+    else if(L===7){line(x,219,x,281,'#ffe2939c',1.8,[6,6])}
+    else if(L>=3&&L<=6){
+      const i=slots().indexOf(k);
+      const targetX=L===3?x+100*(1-i):L===4?x+(i-1)*48:L===5?x+(1-i)*48:L===6&&k==='bottom'?x-35:x;
+      const targetY=y+69;
+      const dir=targetY>y?1:-1;
+      path(g,[x,y+dir*18,x,y+dir*27,targetX,targetY-dir*21],'#ffefadad',1.8);
+      label(nameOf(k),targetX,targetY,innerWidth<600?24:18,'#ffe9a8');
+    }
+    circle(g,x,y,4,'#ffe9a8');
+    if(L===9)label(nameOf(k),x-55,y+(k==='center'?-20:0),innerWidth<600?25:18,'#ffe9a8')
+  }
+}
+function drawTable(){
+  g.clearRect(-PAD,-PAD,W,H);
+  const frame=pose?.frame||start;
+  const c=frame.cue,o=frame.object;
+  const a=pose?.angle??angle;
+  const setup=!pose?.frame;
+  if(L===8)target(zones[zone]);
+  if(guideOn&&setup)drawAim(c,o,a);
+  oldMarks();
+  if(!setup)trails(frame);
+  if(c&&!c.sunk)ball(g,c.x,c.y);
+  if(o&&!o.sunk)ball(g,o.x,o.y,true,1,setup?-.15:((o.x-start.object.x)+(o.y-start.object.y))/32-.15);
+  if(setup&&guideOn&&L!==0){
+    ballLabel('母球',c);if(o)ballLabel('目标球',o)
+  }
+  if(setup){
+    const shift=pose?.offset||0;
+    cue(g,c.x,c.y,a,(L===1?24:9)+(pose?.back||0),shift+(hit==='left'?-5:hit==='right'?5:0));
+    if(pull?.type==='power'){
+      const n=L===7?5:3,x=335,y=310;
+      for(let j=0;j<n;j++){
+        rounded(g,x-j*53-51,y,48,10,4,pull.back>=25&&j<power?'#ffd56c':'#ffffff55')
+      }
+    }
+    if(L===1){
+      if(guideOn){
+        const x=219,y=294;
+        line(x-68,y,x+68,y,'#ffdc7c',3.3);
+        for(const sign of [-1,1]){
+          const u=x+68*sign;
+          path(g,[u-sign*11,y-9,u,y,u-sign*11,y+9],'#ffdc7c',3.4)
+        }
+      }
+      if(pull?.points?.length>1){
+        path(g,pull.points.flatMap(p=>[p.x,p.y]),pull.maxErr>(pull.tol||12)?'#ffa387':'#ffe482',3);
+      }
+    }
+  }
+}
+function cancelAction(){
+  cancelAnimationFrame(raf);clearTimeout(timerId);
+  pull=grab=pose=null;$('timing').hidden=true;$('scene').classList.remove('drag');
+}
+function record(title,desc,pass){
+  const r=records[L];r.attempts++;r.passed||=pass;r.last=title;r.items=items;
+  save();drawSide();
+  return {title,desc,pass}
+}
+function evaluateShot(){
+  const f=last(sim.frames),c=f.cue,o=f.object,ct=sim.contact;
+  if(!L){
+    return record(c.sunk?'母球落袋':o?.sunk?'目标球进袋':ct?'击中目标球':'未击中目标球',
+      '母球走过 '+balls(sim.distance)+'。'+(c.sunk||o?.sunk?'继续练习会补回落袋的球。':'可从当前停点继续击球。'),false);
+  }
+  if(L===2){
+    const ok=!!ct&&ct.fullness>=.9985;
+    const note=ok?'杆头、母球、目标球基本成一直线。':!ct?'没有撞上目标球，点红球中心重新瞄准。':'目标球偏离原线，把角度调得更接近 0°。';
+    return record(ok?'直线命中 · 已过关':!ct?'未击中目标球':'击球偏薄',note+' 方向 '+degree(angle),ok)
+  }
+  const k=slot();let outcome='',msg='',valid=true;
+  if(L===8){
+    const z=zones[k];
+    valid=!c.sunk&&Math.abs(c.x-z.x)<=58.5&&Math.abs(c.y-z.y)<=41.5;
+    outcome=valid?'已入区':c.sunk?'母球落袋':'未入区';
+    msg=valid?'球心停在指定区域。':c.sunk?'瞄准区域中心，避开袋口。':
+      (c.y<z.y?'停点偏上，向下微调。':'停点偏下，向上微调。')+' 以最终停点为准。';
+  }else if(L===9){
+    const rail=sim.rails.find(v=>v.ball==='cue');
+    const deg=rail?Math.atan2(c.y-rail.y,rail.x-c.x)*180/Math.PI:0;
+    outcome=Math.abs(deg)<.5?'原路返回':(deg<0?'向上 ':'向下 ')+Math.abs(deg).toFixed(1)+'°';
+    msg='看碰库后的路线。'+(hit==='center'?'中心击球作对照。':'这次只改了水平方向的击点。');
+  }else if(L===7){
+    outcome=balls(sim.distance);
+    msg=sim.rails.length?'总路程包括碰库后的回程。':'这是母球从出发到停下的总路程。';
+    if(items[k]?.length===1){
+      const delta=Number.parseFloat(outcome)/Number.parseFloat(items[k][0])-1;
+      valid=Math.abs(delta)<=.101;
+      msg='和第一杆相差 '+Math.round(Math.abs(delta)*100)+'%。'+(valid?'这一档已达标。':(delta>0?'少拉一点':'再多拉一点')+'，差距控制在 10% 以内。');
+    }
+  }else{
+    const dx=c.x-ct.x;
+    outcome=Math.abs(dx)<6?'近似定住':(dx<0?'回缩 ':dx<16?'微跟 ':'跟进 ')+balls(dx);
+    if(L===3)msg=dx>16?'母球已自然前滚，下一杆试着加点力。':'母球停在碰撞处附近，记住这档力度。';
+    if(L===4)msg='保持中上击点，比较不同力度的跟进距离。';
+    if(L===5)msg=dx>-6?'后旋在碰撞前几乎耗尽，试着平顺加力。':'母球出现回缩。实台也要放平球杆，别挑杆。';
+    if(L===6)msg='同一力度打不同击点，观察碰撞后的停点。';
+  }
+  if(valid){
+    items[k]=items[k]||[];if(items[k].length<required())items[k].push(outcome);
+    if(L!==8){trail=trail.filter(v=>v.k!==k);trail.push({x:c.x,y:c.y,k})}
+  }
+  const pass=slots().every(has);
+  if(pass)msg=['','','','实台也用近距离正撞，找出能定住的力度。','同一击点下，跟进距离随力度增加而变长。','球速足够时，后旋能保留到碰撞。','中心微跟、中上跟进、中下回缩。','两轮五档已完成，到实台试试能否重复相同距离。','三个区域都已停准，试着在实台复现。','中心直返，左右塞向两侧偏转。'][L];
+  return {...record(nameOf(k)+' · '+outcome,(pass?'已过关。':'')+msg,pass),valid}
+}
+function showOutcome(){
+  const old=mode;
+  cancelAction();
+  if(old==='demo'){
+    ready();hint('示范结束，轮到你了','play');timerId=setTimeout(defaultHint,1550);return
+  }
+  if(old==='play')report=evaluateShot();
+  mode='result';pose={frame:last(sim.frames)};
+  badge('');hint(report.title,report.pass?'done':'aim');drawTable();controls();
+}
+function animateShot(kind,fromPull=0,factor=1){
+  cancelAction();mode=kind;hint();
+  const a=mode==='demo'?(L===8?zones[zone].a:0):angle;
+  if(mode!=='replay')sim=PoolSim.run({...start,power,hit,angle:a,factor});
+  const prev=mode==='replay';
+  const windup=fromPull?205:prev?340:mode==='demo'?710:410;
+  const duration=last(sim.frames).t;
+  const scale=prev?.58:mode==='demo'?.85:1.28;
+  badge((prev?'慢放':mode==='demo'?'示范':'击球中')+' · '+spots[hit]+' · '+powers[power]+'力');
+  controls();const t0=performance.now();
+  let n=0;
+  const tick=now=>{
+    const d=now-t0;
+    if(d<windup){
+      const s=d/windup;
+      const travel=37+power*12;
+      pose={angle:a,back:fromPull?fromPull-(fromPull+9)*s*s:s<.72?travel*(1-Math.cos(s/.72*Math.PI))*.5:travel-(travel+9)*((s-.72)/.28)**2};
+    }else{
+      const t=(d-windup)/1000*scale;
+      while(n<sim.frames.length-1&&sim.frames[n+1].t<=t)n++;
+      pose={frame:sim.frames[n]};
+      if(t>=duration){
+        drawTable();
+        if(kind==='demo'){
+          hint(L===2?'三点一线，目标球沿直线走':L===8?'母球停在 '+zones[zone].name+' 区':'看清停点，再自己试一次','done');
+          timerId=setTimeout(showOutcome,1200);
+        }else showOutcome();
+        return;
+      }
+    }
+    drawTable();raf=requestAnimationFrame(tick)
+  };
+  raf=requestAnimationFrame(tick)
+}
+function showDryDemo(){
+  cancelAction();mode='demo';controls();badge('示范 · '+(pace?'中速':'慢速'));
+  const t0=performance.now(),dur=moment();
+  const tick=now=>{
+    const p=(now-t0)/dur;
+    if(p>2.4){showOutcome();return}
+    const s=p<1?p:limit(1-(p-1.16)/.83,0,1);
+    pose={back:130*(1-Math.cos(s*Math.PI))*.5};
+    hint(p<1?'沿直线向后拉':p<1.99?'平稳向前送':'停在母球前，不碰球','slide');
+    drawTable();raf=requestAnimationFrame(tick)
+  };
+  raf=requestAnimationFrame(tick)
+}
+function completeDry(ok,feedback){
+  cancelAction();
+  tries.push(ok);const n=tries.length,good=tries.filter(Boolean).length;
+  const passed=n===10&&good>=8;
+  report=record(n===10?(passed?'本关通过':'再练一组')+' · 达标 '+good+' / 10':feedback,
+    '空杆练习，'+(passed?'保持架手稳定，去实台重复这组动作。':'目标是 10 次中至少 8 次达标。'),passed);
+  if(n===5&&pace===0){pace=1;feedback+=' · 改用中速'}
+  mode=n===10?'result':'ready';
+  badge(n===10?'':('第 '+(n+1)+' / 10 次'));
+  hint(n===10?report.title:feedback,ok?'done':'aim');
+  controls();drawTable();
+  if(n!==10)timerId=setTimeout(()=>{defaultHint();badge('')},1400)
+}
+function startRhythm(id){
+  if(L!==1||mode!=='ready'||pull||grab)return;
+  clearTimeout(timerId);
+  pull={id,type:'timed',time:performance.now()};
+  $('fire').classList.add('held');$('fire').innerHTML=icon('slide')+'松开送杆';
+  hint();$('timing').hidden=false;
+  const tick=now=>{
+    const t=(now-pull.time)/moment();
+    const u=limit(t*.55,0,1);
+    $('band').querySelector('i').style.left=(u*100)+'%';
+    pose={back:u*169};
+    drawTable();raf=requestAnimationFrame(tick)
+  };
+  raf=requestAnimationFrame(tick)
+}
+function releaseRhythm(id){
+  if(!pull||pull.id!==id||pull.type!=='timed')return;
+  const n=(performance.now()-pull.time)/moment();
+  cancelAnimationFrame(raf);$('timing').hidden=true;
+  if(n<.18){
+    ready();hint('请按住按钮，指针到绿区时松开','hand');return
+  }
+  const ok=n*.55>=.4&&n*.55<=.71;
+  const begin=performance.now(),from=pose?.back||100;
+  pull.type='sending';
+  const tick=now=>{
+    const t=limit((now-begin)/260,0,1);
+    pose={back:from*(1-t*t)};
+    drawTable();
+    if(t>=1){
+      ready();badge('节奏热身 · 不计次');
+      hint(ok?'节奏准确，拖动球杆练直线':n<1?'松早了，下次慢一点':'松晚了，下次快一点',ok?'done':'speed');
+      timerId=setTimeout(()=>{defaultHint();badge('')},1900)
+    }
+    else raf=requestAnimationFrame(tick);
+  };
+  raf=requestAnimationFrame(tick)
+}
+function scenePoint(e){
+  const box=$('scene').getBoundingClientRect();
+  return pt((e.clientX-box.left)/box.width*W-PAD,(e.clientY-box.top)/box.height*H-PAD)
+}
+const apart=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function pointAngle(a){
+  if(!canAim()||mode!=='ready')return;
+  angle=limit(Math.round(a*10)/10,-angleMax(),angleMax());
+  $('angle').value=angle;$('degrees').textContent=degree(angle);drawTable()
+}
+function aimAt(p,flip){
+  if(L===2&&grab?.touch&&!flip&&apart(p,start.object)<9){
+    pointAngle(0);return
+  }
+  const dx=p.x-start.cue.x,dy=p.y-start.cue.y;
+  if(Math.hypot(dx,dy)<12)return;
+  const s=flip?-1:1;pointAngle(Math.atan2(s*dy,s*dx)*180/Math.PI)
+}
+const powerDrag=()=>[3,4,5,7].includes(L);
+function down(e){
+  if(e.button!==0||mode!=='ready'||grab||pull)return;
+  if(!canAim()&&L!==1&&!powerDrag()){
+    hint('本关方向固定，请在下方调整'+(L===6||L===9?'击球点':'力度'),'lock');clearTimeout(timerId);timerId=setTimeout(defaultHint,1500);return
+  }
+  e.preventDefault();clearTimeout(timerId);
+  const p=scenePoint(e);
+  $('scene').setPointerCapture(e.pointerId);
+  $('scene').classList.add('drag');
+  if(powerDrag()){
+    pull={id:e.pointerId,type:'power',p,old:power,back:0};
+    hint('向左拉，松开出杆 · 推回原位取消','slide')
+  }else if(L===1){
+    pull={id:e.pointerId,type:'manual',p,back:0,maxErr:0,points:[pt(374,250)],time:performance.now()};
+    badge(pace?'中速 · 约 1 秒往返':'慢速 · 约 2 秒往返');
+    hint(guideOn?'向左拉杆，沿黄箭头往返':'先向左拉，再向右送','slide');
+  }else{
+    const rad=angle*Math.PI/180,dx=p.x-start.cue.x,dy=p.y-start.cue.y;
+    const onStick=dx*Math.cos(rad)+dy*Math.sin(rad)<-20&&Math.abs(dx*Math.sin(rad)-dy*Math.cos(rad))<28;
+    const near=L===0?['cue','object'].find(k=>apart(p,start[k])<(innerWidth<720?34:24)):null;
+    grab={id:e.pointerId,p,near,touch:e.pointerType==='touch',flip:L===0?onStick:dx<0};
+    if(!near)aimAt(p,grab.flip);
+    else hint('拖动调整球位，松开放下','move')
+  }
+}
+function move(e){
+  if(mode!=='ready')return;
+  const p=scenePoint(e);
+  if(grab?.id===e.pointerId){
+    if(grab.near){
+      const t=pt(limit(p.x,22,978),limit(p.y,22,478));
+      const other=start[grab.near==='cue'?'object':'cue'];
+      if(apart(t,other)>33&&!(Math.abs(t.y-250)>213&&(Math.abs(t.x-500)>462||Math.abs(t.x-500)<33)))start[grab.near]=t;
+      drawTable()
+    }else aimAt(p,grab.flip);
+  }
+  if(pull?.id===e.pointerId&&pull.type==='power'){
+    const max=L===7?5:3;
+    const back=limit(pull.p.x-p.x,0,25+max*53);
+    const level=(back-25)/53;
+    pull.back=back;pull.factor=1;
+    power=back<25?pull.old:limit(1+Math.floor(level),1,max);
+    if(L===7&&back>=25)pull.factor=1+(level-power+.5)*.16;
+    pose={back};
+    document.querySelectorAll('#console [data-key="power"]').forEach(el=>el.setAttribute('aria-pressed',power===Number(el.dataset.v)));
+    if(back>=25){
+      hint(powers[power]+'力 · 松开出杆','speed');
+      badge('后拉 '+(back/32).toFixed(1)+' 颗球');
+    }else{badge();hint('向左拉杆，松开击球','slide')}
+    drawTable();return
+  }
+  if(pull?.id!==e.pointerId||pull.type!=='manual')return;
+  const back=limit(pull.p.x-p.x,0,170),err=limit(p.y-pull.p.y,-70,70);
+  pull.back=Math.max(back,pull.back);pull.maxErr=Math.max(Math.abs(err),pull.maxErr);
+  const tol=innerWidth<720?19:12;
+  pull.tol=tol;
+  pull.points.push(pt(374-back,250+err));pose={back,offset:err};drawTable();
+  if(pull.back>=82&&back<14){
+    const ok=pull.maxErr<=tol;const dt=Math.round((performance.now()-pull.time)/100)/10;
+    const rhythm=dt<moment()*.00115?'稍快':dt>moment()*.0026?'稍慢':'节奏稳';
+    completeDry(ok,ok?'轨迹直 · '+dt.toFixed(1)+' 秒 · '+rhythm:'杆头偏离，下次保持水平');
+  }else if(pull.back>=82&&!pull.returning){
+    pull.returning=true;hint('沿原路向右送回','arrow')
+  }
+}
+function up(e){
+  $('scene').classList.remove('drag');
+  if(grab?.id===e.pointerId){move(e);grab=null;defaultHint()}
+  if(pull?.id===e.pointerId&&pull.type==='power'){
+    move(e);
+    if(pull.back<25)ready();
+    else animateShot('play',pull.back,pull.factor);
+    return
+  }
+  if(pull?.id===e.pointerId&&pull.type==='manual'){
+    move(e);
+    if(pull){
+      const pulled=pull.back>=82;
+      ready();hint(pulled?'请保持按住，向右送回再松开':'再往左多拉一点，然后向右送回','slide')
+    }
+  }
+}
+function abortMove(){
+  $('scene').classList.remove('drag');
+  if(pull?.type==='power')power=pull.old;
+  if(mode==='ready'&&(pull||grab))ready()
+}
+
+function continueFree(){
+  const {cue:c,object:o}=last(sim.frames);
+  const again=(p,newX)=>p.sunk?pt(newX,250):pt(p.x,p.y);
+  start={cue:again(c,380),object:again(o,610)};
+  if(apart(start.cue,start.object)<32){
+    const k=c.sunk?'cue':'object';
+    const other=start[k==='cue'?'object':'cue'];
+    start[k]=pt(other.x>500?300:700,250);
+  }
+  ready()
+}
+function toggleFocus(){
+  const active=document.body.classList.toggle('focus');
+  $('expand').innerHTML=icon(active?'collapse':'expand');
+  $('expand').setAttribute('aria-label',active?'退出专注模式':'专注模式');
+  $('expand').title=$('expand').getAttribute('aria-label');
+  window.scrollTo(0,0)
+}
+function choose(k){
+  if($('modal').open)$('modal').close();
+  if(k!==L)enter(k);window.scrollTo(0,0)
+}
+function onClick(e){
+  const el=e.target.closest('button');
+  if(!el||el.disabled)return;
+  const id=el.id,{level,key,v,nudge,place}=el.dataset;
+  if(level)return choose(Number(level));
+  if(id==='close'){$('modal').close();return}
+  if(id==='course')return choose(selected);
+  if(id==='free')return choose(0);
+  if(id==='reset'||place){enter(L);showToast(L?'本组已重置，已过关的成绩会保留':'已恢复初始球位');return}
+  if(id==='expand')return toggleFocus();
+  if(id==='assist'){
+    guideOn=!guideOn;el.setAttribute('aria-checked',guideOn);drawTable();return
+  }
+  if(id==='explain')return realTable();
+  if(id==='dismiss')return $('modal').close();
+  if(id==='watch'){
+    $('modal').close();
+    ready();if(L===1)showDryDemo();else animateShot('demo');
+    return
+  }
+  if(id==='history')return history();
+  if(id==='help')return help();
+  if(id==='stage')return modal('选择关卡',levelList('m'));
+  if(id==='stop'){if(mode==='demo')ready();else showOutcome();return}
+  if(id==='retry'){
+    if(report.pass||L===1)enter(L);else ready();return
+  }
+  if(id==='next'){
+    if(L===9)history();else choose(L+1);return
+  }
+  if(id==='continue'){
+    if(L===7){
+      const min=Math.min(...slots().map(k=>items[k]?.length||0));
+      power=slots().find(k=>(items[k]?.length||0)===min)
+    }else if(L!==8||has(zone))setSlot(pending());
+    if(L===8)angle=0;
+    ready();return
+  }
+  if(id==='keep')return continueFree();
+  if(id==='replay'&&sim)return animateShot('replay');
+  if(!L&&key&&mode==='result')ready();
+  if(mode!=='ready'||pull||grab)return;
+  if(nudge)pointAngle(angle+Number(nudge)*(L===0?.5:.1));
+  if(key){
+    if(key==='power')power=Number(v);
+    if(key==='hit')hit=v;
+    if(key==='pace')pace=Number(v);
+    if(key==='zone')zone=Number(v);
+    controls();drawTable();defaultHint();return
+  }
+  if(id==='fire'){
+    if(L===1){if(e.detail===0)hint('按住空格，指针到绿区时松开','hand')}
+    else animateShot('play')
+  }
+  if(id==='demo'){
+    if(L===1)showDryDemo();else animateShot('demo')
+  }
+}
+$('scene').addEventListener('pointerdown',down);
+$('scene').addEventListener('pointermove',move);
+$('scene').addEventListener('pointerup',up);
+$('scene').addEventListener('pointercancel',abortMove);
+$('table').oncontextmenu=e=>e.preventDefault();
+document.addEventListener('pointerdown',e=>{
+  const b=e.target.closest('#fire');
+  if(b&&L===1&&e.button===0){
+    e.preventDefault();b.setPointerCapture(e.pointerId);startRhythm(e.pointerId)
+  }
+});
+document.addEventListener('pointerup',e=>releaseRhythm(e.pointerId));
+document.addEventListener('pointercancel',abortMove);
+window.addEventListener('blur',abortMove);
+document.addEventListener('click',onClick);
+document.addEventListener('input',e=>{if(e.target.id==='angle')pointAngle(+e.target.value)});
+$('modal').addEventListener('click',e=>{
+  if(e.target===$('modal')){
+    const box=$('modal').getBoundingClientRect();
+    if(e.clientX<box.left||e.clientX>box.right||e.clientY<box.top||e.clientY>box.bottom)$('modal').close()
+  }
+});
+$('modal').addEventListener('close',()=>$('content').innerHTML='');
+document.addEventListener('keydown',e=>{
+  if($('modal').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='Escape'){
+    if(document.body.classList.contains('focus'))toggleFocus();
+    else if(mode==='demo')ready();
+    return
+  }
+  if(mode!=='ready'||grab||pull){if(pull&&e.code==='Space')e.preventDefault();return}
+  if(['ArrowLeft','ArrowRight'].includes(e.code)&&canAim()){
+    e.preventDefault();pointAngle(angle+(e.code==='ArrowLeft'?-1:1)*(e.shiftKey?1:.1))
+  }
+  if(e.code==='Space'&&!e.repeat){
+    e.preventDefault();if(L===1)startRhythm('key');else animateShot('play')
+  }
+  if(e.code==='Space')e.preventDefault();
+});
+document.addEventListener('keyup',e=>{if(e.code==='Space')releaseRhythm('key')});
+window.addEventListener('resize',drawTable);
+enter(1);
+
+// Side view of a level cue. For left/right spin the same plane is shown from above.
+function realTable(){
+  const side=hit==='left'||hit==='right'||L===9;
+  const tips={
+    center:'皮头瞄准母球中心，杆身尽量水平。',
+    top:'从中心向上约三分之一球半径，平稳送杆。',
+    bottom:'从中心向下约三分之一球半径，保持杆尾低平。',
+    left:'从持杆方向看偏左少许，击点与球心等高。',
+    right:'从持杆方向看偏右少许，击点与球心等高。'
+  };
+  const note=L===1?'对准母球中心，前送时留一点空隙，不碰球。':tips[hit];
+  const canWatch=L&&mode==='ready';
+  modal('实台图解 · '+lessons[L][0],`
+    <canvas id="sketch" width="1100" height="408" aria-label="${note}"></canvas>
+    <p class="sketch-caption">${note}</p>
+    <h3>在球台上这样练</h3><p>${details[L]}</p>
+    <div class="instruction-note">${icon('flag')}<span>${lessons[L][3]}</span></div>
+    <div class="buttons">${button('dismiss','回到球台')}${canWatch?button('watch','看球路示范','play','primary'):''}</div>`);
+  $('modal').classList.add('instruction');
+  const canvas=$('sketch'),q=canvas.getContext('2d');
+  q.scale(2,2);
+  const x=236,y=105,r=43;
+  const amount=(side?spotXY[hit][0]:spotXY[hit][1])/50-1;
+  const off=amount*r,contact=x-Math.sqrt(r*r-off*off);
+  const t0=performance.now(),slow=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const text=(s,x,y,color='#fff',size=16)=>{
+    q.textAlign='center';q.fillStyle=color;q.font='600 '+size+'px sans-serif';q.fillText(s,x,y)
+  };
+  const draw=now=>{
+    if(!$('modal').open||canvas!==$('sketch'))return;
+    const d=(now-t0)/1000%(L===1&&pace?1.9:3.1);
+    const f=slow?2:d/(L===1&&pace?.61:1);
+    const back=f<1?70*(1-Math.cos(f*Math.PI))*.5:f<1.25?70:f<2?70*(1-((f-1.25)/.75)**2):0;
+    const gap=(L===1?14:0)+back;
+    q.fillStyle=gradient(q,[0,0,0,204],['#11372f','#125542','#14765b']);
+    q.fillRect(0,0,550,204);
+    if(!side){
+      q.fillStyle=gradient(q,[0,y+r-8,0,204],['#0c9471','#076c50']);
+      q.fillRect(0,y+r-8,340,70);
+      path(q,[0,y+r,340,y+r],'#a2e9bf63',1)
+    }
+    q.fillStyle='#061c2440';q.fillRect(340,0,210,204);
+    path(q,[340,0,340,204],'#dbeade47',1);
+    text(side?'俯视 · 球杆方向':'侧视 · 球杆高度',170,31,'#e4f4e5',16);
+    text('持杆视角',445,31,'#e4f4e5',16);
+    ball(q,x,y,false,r/16.4);
+    q.setLineDash([6,6]);path(q,[5,y,302,y],'#fafffaab',1.4);path(q,[x-r,y,x+r,y],'#29564977',1.4);q.setLineDash([]);
+    q.save();q.translate(contact-gap,y+off);q.scale(1.5,1.5);
+    cue(q,16,0,0,0,0);q.restore();
+    const coral='#e64325';
+    circle(q,contact,y+off,5.6,'#fff5d2');circle(q,contact,y+off,3.9,coral);
+    const dest=445;
+    ball(q,dest,y,false,2.92);
+    q.setLineDash([4,4]);
+    path(q,[dest-44,y,dest+44,y],'#34564f6b',1.35);
+    path(q,[dest,y-44,dest,y+44],'#34564f6b',1.35);
+    q.setLineDash([]);
+    const [u,v]=spotXY[hit];
+    circle(q,dest+(u-50)*.96,y+(v-50)*.96,8,'#fff');
+    circle(q,dest+(u-50)*.96,y+(v-50)*.96,6.5,coral);
+    text('击球点 · '+spots[hit],445,186,'#ffdf92');
+    text(slow?'对准击点':f<1?'缓慢后拉':f<1.25?'稍停一下':f<2?'向前送杆':L===1?'停在球前':'接触母球',170,186,'#ffdf92');
+    if(!slow)requestAnimationFrame(draw)
+  };
+  draw(t0)
+}
+
+</script>
+</body>
+</html>

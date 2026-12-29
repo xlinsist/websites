@@ -11,7 +11,8 @@
 // Preserve bookmarks made when the notebook occupied this directory.
 function followNotebookLink() {
   if (location.hash === '#kana' || location.hash === '#phrases') {
-    location.replace(new URL('./phasebook/' + location.search + location.hash, location.href).href);
+    const page = location.hash === '#kana' ? './kana/' : './phasebook/';
+    location.replace(new URL(page + location.search, location.href).href);
   }
 }
 followNotebookLink();
@@ -145,7 +146,7 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
  <section aria-labelledby="notebook">
   <div class="section-title"><h2 id="notebook">日语学习手帖</h2></div>
   <div class="handbook">
-   <a class="entry kana" href="./phasebook/">
+   <a class="entry kana" href="./kana/">
     <div>
      <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>46 个基础假名</small>
      <h3>五十音图</h3>
@@ -172,7 +173,7 @@ footer{margin:34px 0 20px;border-top:1px solid var(--line);padding:19px 0;gap:16
      </g>
     </svg>
    </a>
-   <a class="entry phrases" href="./phasebook/#phrases">
+   <a class="entry phrases" href="./phasebook/">
     <div>
      <small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-6 4zM8 9h8m-8 4h5"/></svg>72 条短句 · 6 个场景</small>
      <h3>常用短句</h3>

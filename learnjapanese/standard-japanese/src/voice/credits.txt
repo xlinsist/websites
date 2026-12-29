@@ -1,0 +1,5 @@
+日语合成朗读 · VOICEVOX Nemo
+依据整理后的课文逐句合成，非教材配套原声。音调由 Open JTalk 和 VOICEVOX 分析并针对部分词句调整，供跟读参考。
+本页使用 VOICEVOX Nemo 生成的音频，未附带语音模型。使用或转授权音频时请保留「VOICEVOX Nemo」署名，并遵守语音库使用条款及相同的转授权要求。
+https://voicevox.hiroshiba.jp/nemo/term/
+https://github.com/VOICEVOX/voicevox_vvm/releases/tag/0.17.0

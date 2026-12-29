@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f2">
+<title>桌球练习室 · 九关基础训练</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header>
+  <div class="wrap toolbar">
+    <div class="logo">
+      <svg viewBox="0 0 52 44" width="48" height="42" aria-hidden="true">
+        <g fill="#0b533f"><path d="M6 12h16l-3 4H3zM3 20h13l-1 4H0zM7 28h11l2 4H4z"/>
+        <circle cx="30" cy="22" r="20"/></g>
+        <path d="M17 20Q18 10 29 7" stroke="#94dbac" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g transform="rotate(-21 32 21)"><circle cx="32" cy="21" r="11" fill="#fffdf0"/><text x="32" y="27.6" font-family="Arial,sans-serif" font-weight="900" font-size="19" text-anchor="middle" fill="#12392f">8</text></g>
+      </svg>
+      <span>桌球练习室</span>
+    </div>
+    <nav aria-label="练习方式">
+      <button id="course" class="active">闯关练习</button>
+      <button id="free">自由练习</button>
+    </nav>
+    <div class="toptools">
+      <button id="history" aria-label="练习记录"><i data-i="chart"></i><span>练习记录</span></button>
+      <button id="help" aria-label="操作说明"><i data-i="help"></i><span>操作说明</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="play" id="play">
+    <div class="title">
+      <button class="stage" id="stage" aria-label="选择关卡"></button>
+      <h1 id="heading"></h1>
+      <div class="actions">
+        <button id="explain" title="实台图解" aria-label="实台图解"><i data-i="book"></i><span>实台图解</span></button>
+        <button id="assist" role="switch" aria-checked="true" aria-label="辅助线"><span>辅助线</span><b class="switch"></b></button>
+        <span class="divider"></span>
+        <button class="square" id="reset" aria-label="重置本关" title="重置本关"><i data-i="reset"></i></button>
+        <button class="square" id="expand" aria-label="专注模式" title="专注模式"><i data-i="expand"></i></button>
+      </div>
+    </div>
+    <div class="table" id="table">
+      <canvas id="surface" width="2220" height="1220" aria-label="模拟球台"></canvas>
+      <canvas id="scene" width="2220" height="1220" aria-label="球杆和球，可拖动操作"></canvas>
+      <div id="hint" role="status"></div>
+      <div id="timing" hidden><div id="band"><b></b><i></i></div><span>指针到绿区时松开</span></div>
+      <div id="shotBadge" hidden></div>
+    </div>
+    <div class="panel console" id="console"></div>
+    <div id="results" aria-live="polite" hidden></div>
+    <div id="guide" class="panel"></div>
+  </section>
+  <aside id="side"></aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="modalhead"><h2 id="dialogTitle"></h2><button class="square" aria-label="关闭" id="close"><i data-i="close"></i></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+/*SCRIPTS*/
+</script>
+</body>
+</html>
